@@ -21,6 +21,15 @@ public class LandingFragment extends BaseFragment<BaseViewModel> {
     private Button btnLogin, btnRegister;
 
     /**
+     * Creates a new instance of LandingFragment.
+     *
+     * @return A new instance of LandingFragment.
+     */
+    public static LandingFragment newInstance() {
+        return new LandingFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Landing screen.
@@ -69,13 +78,13 @@ public class LandingFragment extends BaseFragment<BaseViewModel> {
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new LoginFragment(), true);
+                navigationHost.navigateTo(LoginFragment.newInstance(), true);
             }
         });
         btnRegister.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new RegisterFragment(), true);
+                navigationHost.navigateTo(RegisterFragment.newInstance(), true);
             }
         });
     }

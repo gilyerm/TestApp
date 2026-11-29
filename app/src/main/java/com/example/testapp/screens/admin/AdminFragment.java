@@ -20,6 +20,15 @@ import com.example.testapp.screens.userslist.UsersListFragment;
 public class AdminFragment extends BaseFragment<BaseViewModel> {
 
     /**
+     * Creates a new instance of AdminFragment.
+     *
+     * @return A new instance of AdminFragment.
+     */
+    public static AdminFragment newInstance() {
+        return new AdminFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Admin Dashboard.
@@ -69,19 +78,19 @@ public class AdminFragment extends BaseFragment<BaseViewModel> {
         cardUsers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new UsersListFragment(), true);
+                navigationHost.navigateTo(UsersListFragment.newInstance(), true);
             }
         });
         cardFoods.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new FoodItemsFragment(), true);
+                navigationHost.navigateTo(FoodItemsFragment.newInstance(), true);
             }
         });
         cardCarts.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new AllCartsFragment(), true);
+                navigationHost.navigateTo(AllCartsFragment.newInstance(), true);
             }
         });
     }

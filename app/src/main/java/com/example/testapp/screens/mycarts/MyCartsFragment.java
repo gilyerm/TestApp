@@ -33,6 +33,15 @@ public class MyCartsFragment extends BaseFragment<MyCartsViewModel> {
     private ExtendedFloatingActionButton fabAddCart;
 
     /**
+     * Creates a new instance of MyCartsFragment.
+     *
+     * @return A new instance of MyCartsFragment.
+     */
+    public static MyCartsFragment newInstance() {
+        return new MyCartsFragment();
+    }
+
+    /**
      * Called to have the fragment instantiate its user interface view.
      *
      * @param inflater           The LayoutInflater object that can be used to inflate any views in the fragment.
@@ -52,17 +61,13 @@ public class MyCartsFragment extends BaseFragment<MyCartsViewModel> {
         fabAddCart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new AddCartFragment(), true);
+                navigationHost.navigateTo(AddCartFragment.newInstance(), true);
             }
         });
         cartAdapter = new CartAdapter(new CartAdapter.CartClickListener() {
             @Override
             public void onCartClick(Cart cart) {
-                CartDetailFragment fragment = new CartDetailFragment();
-                Bundle args = new Bundle();
-                args.putString("cart_id", cart.getId());
-                fragment.setArguments(args);
-                navigationHost.navigateTo(fragment, true);
+                navigationHost.navigateTo(CartDetailFragment.newInstance(cart.getId()), true);
             }
         });
         recyclerView.setAdapter(cartAdapter);

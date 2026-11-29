@@ -26,6 +26,15 @@ public class MainDashboardFragment extends BaseFragment<MainDashboardViewModel> 
     private View adminCard;
 
     /**
+     * Creates a new instance of MainDashboardFragment.
+     *
+     * @return A new instance of MainDashboardFragment.
+     */
+    public static MainDashboardFragment newInstance() {
+        return new MainDashboardFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Dashboard screen.
@@ -79,31 +88,31 @@ public class MainDashboardFragment extends BaseFragment<MainDashboardViewModel> 
         btnAddFood.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new AddFoodFragment(), true);
+                navigationHost.navigateTo(AddFoodFragment.newInstance(), true);
             }
         });
         btnAddCart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new AddCartFragment(), true);
+                navigationHost.navigateTo(AddCartFragment.newInstance(), true);
             }
         });
         btnMyCarts.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new MyCartsFragment(), true);
+                navigationHost.navigateTo(MyCartsFragment.newInstance(), true);
             }
         });
         btnEditProfile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new UserProfileFragment(), true);
+                navigationHost.navigateTo(UserProfileFragment.newInstance(), true);
             }
         });
         btnToAdmin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new AdminFragment(), true);
+                navigationHost.navigateTo(AdminFragment.newInstance(), true);
             }
         });
         viewModel.getUser().observe(getViewLifecycleOwner(), new Observer<User>() {

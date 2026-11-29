@@ -47,6 +47,15 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
     private boolean isCurrentUser = false;
 
     /**
+     * Creates a new instance of UserProfileFragment.
+     *
+     * @return A new instance of UserProfileFragment.
+     */
+    public static UserProfileFragment newInstance() {
+        return new UserProfileFragment();
+    }
+
+    /**
      * Creates a new instance of UserProfileFragment for a specific user.
      *
      * @param uid The UID of the user.
@@ -293,6 +302,6 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
      */
     private void signOut() {
         SharedPreferencesUtil.signOutUser(requireContext());
-        navigationHost.navigateTo(new LandingFragment(), false);
+        navigationHost.navigateTo(LandingFragment.newInstance(), false);
     }
 }

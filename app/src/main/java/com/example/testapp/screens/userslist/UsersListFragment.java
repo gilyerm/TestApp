@@ -29,6 +29,15 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
     private TextView tvUserCount;
 
     /**
+     * Creates a new instance of UsersListFragment.
+     *
+     * @return A new instance of UsersListFragment.
+     */
+    public static UsersListFragment newInstance() {
+        return new UsersListFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Users List screen.

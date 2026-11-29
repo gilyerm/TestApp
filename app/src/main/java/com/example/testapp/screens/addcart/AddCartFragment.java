@@ -43,6 +43,15 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
     private List<Food> allFoods;
 
     /**
+     * Creates a new instance of AddCartFragment.
+     *
+     * @return A new instance of AddCartFragment.
+     */
+    public static AddCartFragment newInstance() {
+        return new AddCartFragment();
+    }
+
+    /**
      * Called to have the fragment instantiate its user interface view.
      *
      * @param inflater           The LayoutInflater object that can be used to inflate any views in the fragment.

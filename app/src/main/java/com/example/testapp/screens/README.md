@@ -77,5 +77,5 @@ Do not call `getViewModel(BaseViewModel.class)`: `BaseViewModel` is abstract, so
 - **Fragments only show data.** Rendering and forwarding clicks only; database calls belong in the ViewModel.
 - **Expose state as `LiveData`.** Keep `MutableLiveData` private; observe with `getViewLifecycleOwner()`.
 - **Navigate through `navigationHost`.** Never start Activities; use `navigateTo(...)` / `goBack()`.
-- **Pass arguments with a `Bundle`** (`setArguments`) or a static `newInstance(...)` factory, not constructor parameters.
+- **Every fragment has a static `newInstance(...)` factory**; callers use it instead of `new`. Arguments go in a `Bundle` (`setArguments`) inside the factory, not constructor parameters.
 - **One folder per screen.** Name files `<Name>Fragment` / `<Name>ViewModel`, layout `fragment_<name>.xml`.

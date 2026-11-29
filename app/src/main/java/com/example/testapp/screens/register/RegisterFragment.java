@@ -30,6 +30,15 @@ public class RegisterFragment extends BaseFragment<RegisterViewModel> {
     private TextView tvLogin;
 
     /**
+     * Creates a new instance of RegisterFragment.
+     *
+     * @return A new instance of RegisterFragment.
+     */
+    public static RegisterFragment newInstance() {
+        return new RegisterFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Register screen.
@@ -98,7 +107,7 @@ public class RegisterFragment extends BaseFragment<RegisterViewModel> {
             public void onChanged(User user) {
                 if (user != null) {
                     SharedPreferencesUtil.saveUser(requireContext(), user);
-                    navigationHost.navigateTo(new MainDashboardFragment(), false);
+                    navigationHost.navigateTo(MainDashboardFragment.newInstance(), false);
                 }
             }
         });

@@ -24,10 +24,25 @@ import androidx.lifecycle.Observer;
  * It shows the title, total items, total price, and the list of food items in the cart.
  */
 public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
+    private static final String ARG_CART_ID = "cart_id";
     private TextView tvCartTitle;
     private TextView tvCartTotalAmount, tvCartTotalPrice;
     private RecyclerView rvCartItems;
     private ProgressBar progressBar;
+
+    /**
+     * Creates a new instance of CartDetailFragment for a specific cart.
+     *
+     * @param cartId The ID of the cart.
+     * @return A new instance of CartDetailFragment.
+     */
+    public static CartDetailFragment newInstance(String cartId) {
+        CartDetailFragment fragment = new CartDetailFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_CART_ID, cartId);
+        fragment.setArguments(args);
+        return fragment;
+    }
 
     /**
      * Called to have the fragment instantiate its user interface view.
@@ -61,7 +76,7 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
         super.onViewCreated(view, savedInstanceState);
         viewModel = getViewModel(CartDetailViewModel.class);
         Bundle args = getArguments();
-        String cartId = args != null ? args.getString("cart_id") : null;
+        String cartId = args != null ? args.getString(ARG_CART_ID) : null;
         if (cartId == null) {
             Log.e("CartDetailFragment", "Missing cart_id argument");
             Toast.makeText(requireContext(), "Cart ID not found", Toast.LENGTH_SHORT).show();

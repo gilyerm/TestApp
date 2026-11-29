@@ -25,6 +25,15 @@ public class FoodItemsFragment extends BaseFragment<FoodItemsViewModel> {
     private FoodsAdapter foodsAdapter;
 
     /**
+     * Creates a new instance of FoodItemsFragment.
+     *
+     * @return A new instance of FoodItemsFragment.
+     */
+    public static FoodItemsFragment newInstance() {
+        return new FoodItemsFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Food Items screen.

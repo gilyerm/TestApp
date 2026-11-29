@@ -25,6 +25,15 @@ public class AllCartsFragment extends BaseFragment<AllCartsViewModel> {
     private CartAdapter cartAdapter;
 
     /**
+     * Creates a new instance of AllCartsFragment.
+     *
+     * @return A new instance of AllCartsFragment.
+     */
+    public static AllCartsFragment newInstance() {
+        return new AllCartsFragment();
+    }
+
+    /**
      * Called to have the fragment instantiate its user interface view.
      *
      * @param inflater           The LayoutInflater object that can be used to inflate any views in the fragment.
@@ -41,11 +50,7 @@ public class AllCartsFragment extends BaseFragment<AllCartsViewModel> {
         cartAdapter = new CartAdapter(new CartAdapter.CartClickListener() {
             @Override
             public void onCartClick(Cart cart) {
-                CartDetailFragment fragment = new CartDetailFragment();
-                Bundle args = new Bundle();
-                args.putString("cart_id", cart.getId());
-                fragment.setArguments(args);
-                navigationHost.navigateTo(fragment, true);
+                navigationHost.navigateTo(CartDetailFragment.newInstance(cart.getId()), true);
             }
         });
         recyclerView.setAdapter(cartAdapter);

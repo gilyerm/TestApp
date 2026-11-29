@@ -20,6 +20,15 @@ import androidx.lifecycle.Observer;
 public class SplashFragment extends BaseFragment<SplashViewModel> {
 
     /**
+     * Creates a new instance of SplashFragment.
+     *
+     * @return A new instance of SplashFragment.
+     */
+    public static SplashFragment newInstance() {
+        return new SplashFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Splash screen.
@@ -67,13 +76,13 @@ public class SplashFragment extends BaseFragment<SplashViewModel> {
         viewModel.getNavigateToLanding().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
             @Override
             public void onChanged(Boolean navigate) {
-                if (navigate != null && navigate) navigationHost.navigateTo(new LandingFragment(), false);
+                if (navigate != null && navigate) navigationHost.navigateTo(LandingFragment.newInstance(), false);
             }
         });
         viewModel.getNavigateToMain().observe(getViewLifecycleOwner(), new Observer<Boolean>() {
             @Override
             public void onChanged(Boolean navigate) {
-                if (navigate != null && navigate) navigationHost.navigateTo(new MainDashboardFragment(), false);
+                if (navigate != null && navigate) navigationHost.navigateTo(MainDashboardFragment.newInstance(), false);
             }
         });
         viewModel.startSplashTimer(SharedPreferencesUtil.isUserLoggedIn(requireContext()));

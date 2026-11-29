@@ -30,7 +30,7 @@
 Subclasses use the protected `navigationHost` field:
 
 ```java
-navigationHost.navigateTo(new MyCartsFragment(), true);
+navigationHost.navigateTo(MyCartsFragment.newInstance(), true);
 ```
 
 ## `BaseViewModel`

@@ -30,6 +30,15 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
     private TextView tvRegister;
 
     /**
+     * Creates a new instance of LoginFragment.
+     *
+     * @return A new instance of LoginFragment.
+     */
+    public static LoginFragment newInstance() {
+        return new LoginFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Login screen.
@@ -87,7 +96,7 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
         tvRegister.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigationHost.navigateTo(new RegisterFragment(), true);
+                navigationHost.navigateTo(RegisterFragment.newInstance(), true);
             }
         });
         viewModel.getLoginSuccess().observe(getViewLifecycleOwner(), new Observer<User>() {
@@ -96,7 +105,7 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
                 if (user != null) {
                     Log.d(TAG, "User logged in: " + user.toString());
                     SharedPreferencesUtil.saveUser(requireContext(), user);
-                    navigationHost.navigateTo(new MainDashboardFragment(), false);
+                    navigationHost.navigateTo(MainDashboardFragment.newInstance(), false);
                 }
             }
         });

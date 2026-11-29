@@ -29,6 +29,15 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
     private ImagePicker imagePicker;
 
     /**
+     * Creates a new instance of AddFoodFragment.
+     *
+     * @return A new instance of AddFoodFragment.
+     */
+    public static AddFoodFragment newInstance() {
+        return new AddFoodFragment();
+    }
+
+    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Add Food screen.
