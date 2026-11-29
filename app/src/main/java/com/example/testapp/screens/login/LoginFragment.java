@@ -112,16 +112,6 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
     }
 
     /**
-     * Indicates whether the back button should be shown in the action bar.
-     *
-     * @return true to show the back button, false otherwise.
-     */
-    @Override
-    protected boolean shouldShowBackButton() {
-        return true;
-    }
-
-    /**
      * Validates the input fields and logs the user in via the ViewModel.
      */
     private void loginUser() {

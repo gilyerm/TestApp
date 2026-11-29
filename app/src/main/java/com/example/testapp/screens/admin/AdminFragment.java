@@ -84,14 +84,4 @@ public class AdminFragment extends BaseFragment<BaseViewModel> {
     protected String getTitle() {
         return "Admin Dashboard";
     }
-
-    /**
-     * Indicates whether the back button should be shown in the action bar.
-     *
-     * @return true to show the back button, false otherwise.
-     */
-    @Override
-    protected boolean shouldShowBackButton() {
-        return true;
-    }
 }
