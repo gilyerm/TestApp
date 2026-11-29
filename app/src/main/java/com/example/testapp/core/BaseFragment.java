@@ -17,6 +17,11 @@ import androidx.lifecycle.ViewModelProvider;
 public abstract class BaseFragment<T extends BaseViewModel> extends Fragment {
 
     /**
+     * Log tag of this screen: the subclass name, e.g. {@code "LoginFragment"}.
+     */
+    protected final String TAG = getClass().getSimpleName();
+
+    /**
      * The navigation host for managing fragment navigation.
      */
     protected NavigationHost navigationHost;

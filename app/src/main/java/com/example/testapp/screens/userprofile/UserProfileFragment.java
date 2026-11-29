@@ -31,8 +31,8 @@ import java.util.function.Supplier;
  * fields when "Update profile" is pressed.
  */
 public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
-    private static final String TAG = "UserProfileFragment";
     private static final String ARG_USER_UID = "USER_UID";
+
     private EditText etUserFirstName, etUserLastName, etUserEmail, etUserPhone, etUserPassword;
     private TextView tvUserDisplayName, tvUserDisplayEmail;
     private Button btnUpdateProfile, btnSignOut;

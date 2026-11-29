@@ -32,7 +32,6 @@ import android.widget.AdapterView;
  * Users can select foods, add them to the cart, and name the cart.
  */
 public class AddCartFragment extends BaseFragment<AddCartViewModel> {
-    private static final String TAG = "AddCartFragment";
     private AutoCompleteTextView foodSelector;
     private Button createCartButton;
     private FloatingActionButton addButton;

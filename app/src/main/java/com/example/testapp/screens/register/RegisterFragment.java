@@ -24,7 +24,6 @@ import com.example.testapp.models.User;
  * It provides input fields for user details and registers them through the ViewModel.
  */
 public class RegisterFragment extends BaseFragment<RegisterViewModel> {
-    private static final String TAG = "RegisterFragment";
     private EditText etEmail, etPassword, etFName, etLName, etPhone;
     private Button btnRegister;
     private TextView tvLogin;

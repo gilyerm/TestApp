@@ -20,7 +20,6 @@ import com.example.testapp.models.Food;
  * FoodItemsFragment displays a list of all available food items.
  */
 public class FoodItemsFragment extends BaseFragment<FoodItemsViewModel> {
-    private static final String TAG = "FoodItemsFragment";
     private RecyclerView recyclerView;
     private FoodsAdapter foodsAdapter;
 

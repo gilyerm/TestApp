@@ -25,6 +25,7 @@ import androidx.lifecycle.Observer;
  */
 public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
     private static final String ARG_CART_ID = "cart_id";
+
     private TextView tvCartTitle;
     private TextView tvCartTotalAmount, tvCartTotalPrice;
     private RecyclerView rvCartItems;
@@ -78,7 +79,7 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
         Bundle args = getArguments();
         String cartId = args != null ? args.getString(ARG_CART_ID) : null;
         if (cartId == null) {
-            Log.e("CartDetailFragment", "Missing cart_id argument");
+            Log.e(TAG, "Missing cart_id argument");
             Toast.makeText(requireContext(), "Cart ID not found", Toast.LENGTH_SHORT).show();
             navigationHost.goBack();
             return;

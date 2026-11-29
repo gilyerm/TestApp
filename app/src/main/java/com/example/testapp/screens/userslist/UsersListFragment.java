@@ -24,7 +24,6 @@ import java.util.List;
  * Admins can select users to view their profiles.
  */
 public class UsersListFragment extends BaseFragment<UsersListViewModel> {
-    private static final String TAG = "UsersListFragment";
     private UserAdapter userAdapter;
     private TextView tvUserCount;
 

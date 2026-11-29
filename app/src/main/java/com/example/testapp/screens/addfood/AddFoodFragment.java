@@ -22,7 +22,6 @@ import java.util.function.Supplier;
  * It handles image selection (gallery or camera) and food detail inputs.
  */
 public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
-    private static final String TAG = "AddFoodFragment";
     private EditText foodNameEditText, foodPriceEditText;
     private Button addFoodButton;
     private ImageView foodImageView;

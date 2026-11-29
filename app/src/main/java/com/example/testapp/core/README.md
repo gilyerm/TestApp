@@ -24,6 +24,7 @@
 - **`onResume`** — sets the toolbar title from `getTitle()` and the back button from `shouldShowBackButton()`.
 - **`getTitle()`** — *abstract*; return the toolbar title.
 - **`shouldShowBackButton()`** — defaults to `true`; override to return `false` on root screens (Splash, Landing, Dashboard).
+- **`TAG`** — protected log tag, the subclass name (e.g. `"LoginFragment"`); use it in `Log` calls instead of declaring your own.
 - **`viewModel`** — protected field of type `T`; assign it in the screen with `getViewModel(...)`.
 - **`getViewModel(Class<T>)`** — returns the screen's ViewModel, created by the default `ViewModelProvider`.
 

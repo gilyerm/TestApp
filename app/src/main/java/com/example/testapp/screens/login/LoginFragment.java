@@ -24,7 +24,6 @@ import com.example.testapp.models.User;
  * It provides fields for email and password input and handles login and registration actions.
  */
 public class LoginFragment extends BaseFragment<LoginViewModel> {
-    private static final String TAG = "LoginFragment";
     private EditText etEmail, etPassword;
     private Button btnLogin;
     private TextView tvRegister;
