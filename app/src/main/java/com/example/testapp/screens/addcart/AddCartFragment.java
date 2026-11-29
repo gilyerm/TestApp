@@ -174,16 +174,6 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
     }
 
     /**
-     * Creates a cart with the entered name for the current user via the ViewModel.
-     */
-    private void createCart() {
-        String cartName = etCartName.getText().toString().trim();
-        String userId = SharedPreferencesUtil.getUserId(requireContext());
-        Log.d(TAG, "Creating cart '" + cartName + "' for user " + userId);
-        viewModel.createCart(cartName, userId);
-    }
-
-    /**
      * Returns the title of the fragment.
      *
      * @return the title string for the Add Cart screen.
@@ -192,5 +182,15 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
     @Override
     protected String getTitle() {
         return "Add Cart";
+    }
+
+    /**
+     * Creates a cart with the entered name for the current user via the ViewModel.
+     */
+    private void createCart() {
+        String cartName = etCartName.getText().toString().trim();
+        String userId = SharedPreferencesUtil.getUserId(requireContext());
+        Log.d(TAG, "Creating cart '" + cartName + "' for user " + userId);
+        viewModel.createCart(cartName, userId);
     }
 }

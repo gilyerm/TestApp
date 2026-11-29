@@ -105,6 +105,17 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
     }
 
     /**
+     * Returns the title of the fragment.
+     *
+     * @return the title string for the Cart Details screen.
+     */
+    @NonNull
+    @Override
+    protected String getTitle() {
+        return "Cart Details";
+    }
+
+    /**
      * Populates the views with the cart's data.
      *
      * @param cart The Cart object containing the details to display.
@@ -118,16 +129,5 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
         FoodsAdapter foodsAdapter = new FoodsAdapter();
         foodsAdapter.setFoods(cart.getFoods());
         rvCartItems.setAdapter(foodsAdapter);
-    }
-
-    /**
-     * Returns the title of the fragment.
-     *
-     * @return the title string for the Cart Details screen.
-     */
-    @NonNull
-    @Override
-    protected String getTitle() {
-        return "Cart Details";
     }
 }

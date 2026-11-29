@@ -36,27 +36,6 @@ public class MainDashboardFragment extends BaseFragment<MainDashboardViewModel> 
     }
 
     /**
-     * Returns the title of the fragment.
-     *
-     * @return the title string for the Dashboard screen.
-     */
-    @NonNull
-    @Override
-    protected String getTitle() {
-        return "Dashboard";
-    }
-
-    /**
-     * Indicates whether the back button should be shown in the action bar.
-     *
-     * @return true to show the back button, false otherwise.
-     */
-    @Override
-    protected boolean shouldShowBackButton() {
-        return false;
-    }
-
-    /**
      * Called to have the fragment instantiate its user interface view.
      *
      * @param inflater           The LayoutInflater object that can be used to inflate any views in the fragment.
@@ -130,5 +109,26 @@ public class MainDashboardFragment extends BaseFragment<MainDashboardViewModel> 
         String userId = SharedPreferencesUtil.getUserId(requireContext());
         Log.d(TAG, "Loading user " + userId);
         viewModel.loadUser(userId);
+    }
+
+    /**
+     * Returns the title of the fragment.
+     *
+     * @return the title string for the Dashboard screen.
+     */
+    @NonNull
+    @Override
+    protected String getTitle() {
+        return "Dashboard";
+    }
+
+    /**
+     * Indicates whether the back button should be shown in the action bar.
+     *
+     * @return true to show the back button, false otherwise.
+     */
+    @Override
+    protected boolean shouldShowBackButton() {
+        return false;
     }
 }

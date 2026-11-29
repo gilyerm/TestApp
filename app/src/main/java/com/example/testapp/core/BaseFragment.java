@@ -55,16 +55,6 @@ public abstract class BaseFragment<T extends BaseViewModel> extends Fragment {
     }
 
     /**
-     * Called when the fragment is no longer attached to its activity.
-     */
-    @Override
-    public void onDetach() {
-        super.onDetach();
-        Log.d(TAG, "onDetach");
-        navigationHost = null;
-    }
-
-    /**
      * Called when the fragment is visible to the user and actively running.
      */
     @Override
@@ -74,6 +64,16 @@ public abstract class BaseFragment<T extends BaseViewModel> extends Fragment {
         Log.d(TAG, "onResume");
         navigationHost.setToolbarTitle(getTitle());
         navigationHost.showBackButton(shouldShowBackButton());
+    }
+
+    /**
+     * Called when the fragment is no longer attached to its activity.
+     */
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        Log.d(TAG, "onDetach");
+        navigationHost = null;
     }
 
     /**

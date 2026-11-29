@@ -38,17 +38,6 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
     }
 
     /**
-     * Returns the title of the fragment.
-     *
-     * @return the title string for the Add Food screen.
-     */
-    @NonNull
-    @Override
-    protected String getTitle() {
-        return "Add Food";
-    }
-
-    /**
      * Called to do initial creation of a fragment.
      *
      * @param savedInstanceState If the fragment is being re-created from a previous saved state, this is the state.
@@ -133,6 +122,17 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
                 }
             }
         });
+    }
+
+    /**
+     * Returns the title of the fragment.
+     *
+     * @return the title string for the Add Food screen.
+     */
+    @NonNull
+    @Override
+    protected String getTitle() {
+        return "Add Food";
     }
 
     /**

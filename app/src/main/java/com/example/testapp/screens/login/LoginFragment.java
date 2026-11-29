@@ -38,27 +38,6 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
     }
 
     /**
-     * Returns the title of the fragment.
-     *
-     * @return the title string for the Login screen.
-     */
-    @NonNull
-    @Override
-    protected String getTitle() {
-        return "Login";
-    }
-
-    /**
-     * Indicates whether the back button should be shown in the action bar.
-     *
-     * @return true to show the back button, false otherwise.
-     */
-    @Override
-    protected boolean shouldShowBackButton() {
-        return true;
-    }
-
-    /**
      * Called to have the fragment instantiate its user interface view.
      *
      * @param inflater           The LayoutInflater object that can be used to inflate any views in the fragment.
@@ -119,6 +98,27 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
                 }
             }
         });
+    }
+
+    /**
+     * Returns the title of the fragment.
+     *
+     * @return the title string for the Login screen.
+     */
+    @NonNull
+    @Override
+    protected String getTitle() {
+        return "Login";
+    }
+
+    /**
+     * Indicates whether the back button should be shown in the action bar.
+     *
+     * @return true to show the back button, false otherwise.
+     */
+    @Override
+    protected boolean shouldShowBackButton() {
+        return true;
     }
 
     /**

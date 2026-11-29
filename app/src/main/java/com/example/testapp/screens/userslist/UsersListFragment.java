@@ -37,17 +37,6 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
     }
 
     /**
-     * Returns the title of the fragment.
-     *
-     * @return the title string for the Users List screen.
-     */
-    @NonNull
-    @Override
-    protected String getTitle() {
-        return "Users List";
-    }
-
-    /**
      * Called to have the fragment instantiate its user interface view.
      *
      * @param inflater           The LayoutInflater object that can be used to inflate any views in the fragment.
@@ -81,6 +70,26 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
     }
 
     /**
+     * Called when the fragment is visible to the user and actively running.
+     */
+    @Override
+    public void onResume() {
+        super.onResume();
+        viewModel.loadUsers();
+    }
+
+    /**
+     * Returns the title of the fragment.
+     *
+     * @return the title string for the Users List screen.
+     */
+    @NonNull
+    @Override
+    protected String getTitle() {
+        return "Users List";
+    }
+
+    /**
      * Sets up Observers for the ViewModel data.
      */
     private void setupObservers() {
@@ -99,14 +108,5 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
                 Log.e(TAG, error);
             }
         });
-    }
-
-    /**
-     * Called when the fragment is visible to the user and actively running.
-     */
-    @Override
-    public void onResume() {
-        super.onResume();
-        viewModel.loadUsers();
     }
 }

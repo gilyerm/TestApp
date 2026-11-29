@@ -30,27 +30,6 @@ public class LandingFragment extends BaseFragment<BaseViewModel> {
     }
 
     /**
-     * Returns the title of the fragment.
-     *
-     * @return the title string for the Landing screen.
-     */
-    @NonNull
-    @Override
-    protected String getTitle() {
-        return "Landing";
-    }
-
-    /**
-     * Indicates whether the back button should be shown in the action bar.
-     *
-     * @return true to show the back button, false otherwise.
-     */
-    @Override
-    protected boolean shouldShowBackButton() {
-        return false;
-    }
-
-    /**
      * Called to have the fragment instantiate its user interface view.
      *
      * @param inflater           The LayoutInflater object that can be used to inflate any views in the fragment.
@@ -87,5 +66,26 @@ public class LandingFragment extends BaseFragment<BaseViewModel> {
                 navigationHost.navigateTo(RegisterFragment.newInstance(), true);
             }
         });
+    }
+
+    /**
+     * Returns the title of the fragment.
+     *
+     * @return the title string for the Landing screen.
+     */
+    @NonNull
+    @Override
+    protected String getTitle() {
+        return "Landing";
+    }
+
+    /**
+     * Indicates whether the back button should be shown in the action bar.
+     *
+     * @return true to show the back button, false otherwise.
+     */
+    @Override
+    protected boolean shouldShowBackButton() {
+        return false;
     }
 }

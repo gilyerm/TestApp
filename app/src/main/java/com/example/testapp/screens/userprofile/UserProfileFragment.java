@@ -70,17 +70,6 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
     }
 
     /**
-     * Returns the title of the fragment.
-     *
-     * @return the title string for the User Profile screen.
-     */
-    @NonNull
-    @Override
-    protected String getTitle() {
-        return "User Profile";
-    }
-
-    /**
      * Called to do initial creation of a fragment. Registers the image picker.
      *
      * @param savedInstanceState If the fragment is being re-created from a previous saved state, this is the state.
@@ -172,6 +161,17 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
         Log.d(TAG, "Loading user " + selectedUid);
         viewModel.loadUser(selectedUid);
         return view;
+    }
+
+    /**
+     * Returns the title of the fragment.
+     *
+     * @return the title string for the User Profile screen.
+     */
+    @NonNull
+    @Override
+    protected String getTitle() {
+        return "User Profile";
     }
 
     /**

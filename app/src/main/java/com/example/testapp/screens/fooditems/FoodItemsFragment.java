@@ -34,17 +34,6 @@ public class FoodItemsFragment extends BaseFragment<FoodItemsViewModel> {
     }
 
     /**
-     * Returns the title of the fragment.
-     *
-     * @return the title string for the Food Items screen.
-     */
-    @NonNull
-    @Override
-    protected String getTitle() {
-        return "Food Items";
-    }
-
-    /**
      * Called to have the fragment instantiate its user interface view.
      *
      * @param inflater           The LayoutInflater object that can be used to inflate any views in the fragment.
@@ -88,6 +77,17 @@ public class FoodItemsFragment extends BaseFragment<FoodItemsViewModel> {
             }
         });
         viewModel.loadFoods();
+    }
+
+    /**
+     * Returns the title of the fragment.
+     *
+     * @return the title string for the Food Items screen.
+     */
+    @NonNull
+    @Override
+    protected String getTitle() {
+        return "Food Items";
     }
 
     /**
