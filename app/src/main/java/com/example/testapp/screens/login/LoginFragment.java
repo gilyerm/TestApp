@@ -102,7 +102,7 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
             @Override
             public void onChanged(User user) {
                 if (user != null) {
-                    Log.d(TAG, "User logged in: " + user.toString());
+                    Log.d(TAG, "User logged in: " + user.getId());
                     SharedPreferencesUtil.saveUser(requireContext(), user);
                     navigationHost.navigateTo(MainDashboardFragment.newInstance(), false);
                 }
@@ -112,6 +112,7 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
             @Override
             public void onChanged(String error) {
                 if (error != null) {
+                    Log.e(TAG, "Login failed: " + error);
                     etPassword.setError(error);
                     etPassword.requestFocus();
                     SharedPreferencesUtil.signOutUser(requireContext());
@@ -127,8 +128,10 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
         String email = etEmail.getText().toString();
         String password = etPassword.getText().toString();
         if (!checkInput(email, password)) {
+            Log.w(TAG, "Login input invalid");
             return;
         }
+        Log.d(TAG, "Logging in");
         viewModel.loginUser(email, password);
     }
 

@@ -1,6 +1,7 @@
 package com.example.testapp.screens.fooditems;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -72,6 +73,7 @@ public class FoodItemsFragment extends BaseFragment<FoodItemsViewModel> {
             @Override
             public void onChanged(List<Food> foods) {
                 if (foods != null) {
+                    Log.d(TAG, "Loaded " + foods.size() + " foods");
                     foodsAdapter.setFoods(foods);
                 }
             }
@@ -80,6 +82,7 @@ public class FoodItemsFragment extends BaseFragment<FoodItemsViewModel> {
             @Override
             public void onChanged(String error) {
                 if (error != null) {
+                    Log.e(TAG, "Load foods failed: " + error);
                     Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
                 }
             }

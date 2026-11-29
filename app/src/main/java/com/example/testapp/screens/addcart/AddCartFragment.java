@@ -109,6 +109,7 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
             @Override
             public void onClick(View v) {
                 if (_selectedFood != null) {
+                    Log.d(TAG, "Adding food to cart: " + _selectedFood.getName());
                     viewModel.addSelectedFood(_selectedFood);
                 }
             }
@@ -135,6 +136,7 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
         viewModel.foods.observe(getViewLifecycleOwner(), new Observer<List<Food>>() {
             @Override
             public void onChanged(List<Food> foods) {
+                Log.d(TAG, "Loaded " + foods.size() + " foods");
                 allFoods.clear();
                 allFoods.addAll(foods);
                 foodDropdownAdapter.notifyDataSetChanged();
@@ -154,6 +156,7 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
             @Override
             public void onChanged(Boolean success) {
                 if (success) {
+                    Log.d(TAG, "Cart created");
                     etCartName.setText("");
                     Toast.makeText(requireContext(), "Cart created successfully", Toast.LENGTH_SHORT).show();
                     navigationHost.goBack();
@@ -163,6 +166,7 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
         viewModel.error.observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
             public void onChanged(String errorMsg) {
+                Log.e(TAG, errorMsg);
                 Toast.makeText(requireContext(), errorMsg, Toast.LENGTH_SHORT).show();
             }
         });
@@ -175,6 +179,7 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
     private void createCart() {
         String cartName = etCartName.getText().toString().trim();
         String userId = SharedPreferencesUtil.getUserId(requireContext());
+        Log.d(TAG, "Creating cart '" + cartName + "' for user " + userId);
         viewModel.createCart(cartName, userId);
     }
 

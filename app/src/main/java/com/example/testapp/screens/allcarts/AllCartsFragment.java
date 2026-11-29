@@ -1,6 +1,7 @@
 package com.example.testapp.screens.allcarts;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -50,6 +51,7 @@ public class AllCartsFragment extends BaseFragment<AllCartsViewModel> {
         cartAdapter = new CartAdapter(new CartAdapter.CartClickListener() {
             @Override
             public void onCartClick(Cart cart) {
+                Log.d(TAG, "Cart clicked: " + cart.getId());
                 navigationHost.navigateTo(CartDetailFragment.newInstance(cart.getId()), true);
             }
         });
@@ -70,12 +72,14 @@ public class AllCartsFragment extends BaseFragment<AllCartsViewModel> {
         viewModel.carts.observe(getViewLifecycleOwner(), new Observer<List<Cart>>() {
             @Override
             public void onChanged(List<Cart> carts) {
+                Log.d(TAG, "Loaded " + carts.size() + " carts");
                 cartAdapter.setItems(carts);
             }
         });
         viewModel.error.observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
             public void onChanged(String errorMsg) {
+                Log.e(TAG, errorMsg);
                 Toast.makeText(requireContext(), errorMsg, Toast.LENGTH_SHORT).show();
             }
         });

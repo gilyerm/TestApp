@@ -1,6 +1,7 @@
 package com.example.testapp.screens.splash;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -85,6 +86,8 @@ public class SplashFragment extends BaseFragment<SplashViewModel> {
                 if (navigate != null && navigate) navigationHost.navigateTo(MainDashboardFragment.newInstance(), false);
             }
         });
-        viewModel.startSplashTimer(SharedPreferencesUtil.isUserLoggedIn(requireContext()));
+        boolean isLoggedIn = SharedPreferencesUtil.isUserLoggedIn(requireContext());
+        Log.d(TAG, "Starting splash timer, logged in: " + isLoggedIn);
+        viewModel.startSplashTimer(isLoggedIn);
     }
 }

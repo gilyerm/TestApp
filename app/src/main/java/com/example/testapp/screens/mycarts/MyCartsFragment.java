@@ -1,6 +1,7 @@
 package com.example.testapp.screens.mycarts;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -67,6 +68,7 @@ public class MyCartsFragment extends BaseFragment<MyCartsViewModel> {
         cartAdapter = new CartAdapter(new CartAdapter.CartClickListener() {
             @Override
             public void onCartClick(Cart cart) {
+                Log.d(TAG, "Cart clicked: " + cart.getId());
                 navigationHost.navigateTo(CartDetailFragment.newInstance(cart.getId()), true);
             }
         });
@@ -87,6 +89,7 @@ public class MyCartsFragment extends BaseFragment<MyCartsViewModel> {
         viewModel.carts.observe(getViewLifecycleOwner(), new Observer<List<Cart>>() {
             @Override
             public void onChanged(List<Cart> carts) {
+                Log.d(TAG, "Loaded " + carts.size() + " carts");
                 cartAdapter.setItems(carts);
                 if (carts.isEmpty()) {
                     recyclerView.setVisibility(View.GONE);
@@ -103,7 +106,9 @@ public class MyCartsFragment extends BaseFragment<MyCartsViewModel> {
                 progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);
             }
         });
-        viewModel.loadCarts(SharedPreferencesUtil.getUserId(requireContext()));
+        String userId = SharedPreferencesUtil.getUserId(requireContext());
+        Log.d(TAG, "Loading carts for user " + userId);
+        viewModel.loadCarts(userId);
     }
 
     /**

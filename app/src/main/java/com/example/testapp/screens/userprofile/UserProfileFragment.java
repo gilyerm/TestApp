@@ -97,6 +97,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
             @Override
             public void run() {
                 pendingImageBase64 = ImageUtil.convertTo64Base(ivProfileImage);
+                Log.d(TAG, "Profile image picked");
             }
         });
     }
@@ -115,6 +116,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
         View view = inflater.inflate(R.layout.fragment_user_profile, container, false);
         User currentUser = SharedPreferencesUtil.getUser(requireContext());
         if (currentUser == null) {
+            Log.w(TAG, "No logged-in user, going back");
             navigationHost.goBack();
             return view;
         }
@@ -126,6 +128,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
         }
         isCurrentUser = selectedUid.equals(currentUser.getId());
         if (!currentUser.isAdmin() && !isCurrentUser) {
+            Log.w(TAG, "Not authorized to view user " + selectedUid);
             Toast.makeText(getContext(), "You are not authorized to view this profile", Toast.LENGTH_SHORT).show();
             navigationHost.goBack();
             return view;
@@ -166,6 +169,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
         }
         viewModel = getViewModel(UserProfileViewModel.class);
         setupObservers();
+        Log.d(TAG, "Loading user " + selectedUid);
         viewModel.loadUser(selectedUid);
         return view;
     }
@@ -178,6 +182,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
             @Override
             public void onChanged(User user) {
                 selectedUser = user;
+                Log.d(TAG, "User loaded: " + user.getId());
                 etUserFirstName.setText(user.getFirstName());
                 etUserLastName.setText(user.getLastName());
                 etUserEmail.setText(user.getEmail());
@@ -212,6 +217,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
         viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
             public void onChanged(String error) {
+                Log.e(TAG, error);
                 Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
                 if (error.equals("User profile not found")) {
                     navigationHost.goBack();
@@ -222,6 +228,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
             @Override
             public void onChanged(Boolean success) {
                 if (Boolean.TRUE.equals(success)) {
+                    Log.d(TAG, "Profile updated");
                     Toast.makeText(getContext(), "Profile updated successfully", Toast.LENGTH_SHORT).show();
                     pendingImageBase64 = null;
                     viewModel.loadUser(selectedUid);
@@ -241,6 +248,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
         String email = etUserEmail.getText().toString();
         String password = etUserPassword.getText().toString();
         if (!isValid(firstName, lastName, phone, email, password)) {
+            Log.w(TAG, "Profile input invalid");
             return;
         }
         selectedUser.setFirstName(firstName);
@@ -252,9 +260,11 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
             selectedUser.setImageBase64(pendingImageBase64);
         }
         if (!isCurrentUser && !selectedUser.isAdmin()) {
+            Log.w(TAG, "Not allowed to update user " + selectedUid);
             Toast.makeText(getContext(), "You can only update your own profile", Toast.LENGTH_SHORT).show();
             return;
         }
+        Log.d(TAG, "Updating user " + selectedUid);
         viewModel.updateUser(selectedUser);
     }
 
@@ -301,6 +311,7 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
      * Signs out the current user and navigates to the landing screen.
      */
     private void signOut() {
+        Log.d(TAG, "Signing out");
         SharedPreferencesUtil.signOutUser(requireContext());
         navigationHost.navigateTo(LandingFragment.newInstance(), false);
     }

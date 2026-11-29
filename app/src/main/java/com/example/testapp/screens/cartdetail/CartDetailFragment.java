@@ -95,10 +95,12 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
         viewModel.error.observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
             public void onChanged(String errorMsg) {
+                Log.e(TAG, errorMsg);
                 Toast.makeText(requireContext(), errorMsg, Toast.LENGTH_SHORT).show();
                 navigationHost.goBack();
             }
         });
+        Log.d(TAG, "Loading cart " + cartId);
         viewModel.loadCart(cartId);
     }
 
@@ -109,6 +111,7 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
      */
     private void setCartView(Cart cart) {
         if (cart == null) return;
+        Log.d(TAG, "Cart loaded: " + cart.getFoods().size() + " items");
         tvCartTitle.setText(cart.getTitle());
         tvCartTotalAmount.setText(String.valueOf(cart.getFoods().size()));
         tvCartTotalPrice.setText(String.format(Locale.getDefault(), "₪%.2f", cart.getTotalPrice()));

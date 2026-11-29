@@ -65,12 +65,13 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
         userAdapter = new UserAdapter(new UserAdapter.OnUserClickListener() {
             @Override
             public void onUserClick(User user) {
+                Log.d(TAG, "User clicked: " + user.getId());
                 navigationHost.navigateTo(UserProfileFragment.newInstance(user.getId()), true);
             }
 
             @Override
             public void onLongUserClick(User user) {
-                Log.d(TAG, "User long clicked: " + user);
+                Log.d(TAG, "User long clicked: " + user.getId());
             }
         });
         usersList.setAdapter(userAdapter);
@@ -86,6 +87,7 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
         viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), new Observer<List<User>>() {
             @Override
             public void onChanged(List<User> users) {
+                Log.d(TAG, "Loaded " + users.size() + " users");
                 userAdapter.setItems(users);
                 tvUserCount.setText("Total users: " + users.size());
             }

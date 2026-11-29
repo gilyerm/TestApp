@@ -105,6 +105,7 @@ public class RegisterFragment extends BaseFragment<RegisterViewModel> {
             @Override
             public void onChanged(User user) {
                 if (user != null) {
+                    Log.d(TAG, "User registered: " + user.getId());
                     SharedPreferencesUtil.saveUser(requireContext(), user);
                     navigationHost.navigateTo(MainDashboardFragment.newInstance(), false);
                 }
@@ -114,6 +115,7 @@ public class RegisterFragment extends BaseFragment<RegisterViewModel> {
             @Override
             public void onChanged(String error) {
                 if (error != null) {
+                    Log.e(TAG, "Register failed: " + error);
                     Toast.makeText(requireContext(), error, Toast.LENGTH_SHORT).show();
                     if (error.equals("Failed to register user")) {
                         SharedPreferencesUtil.signOutUser(requireContext());
@@ -133,8 +135,10 @@ public class RegisterFragment extends BaseFragment<RegisterViewModel> {
         String lName = etLName.getText().toString();
         String phone = etPhone.getText().toString();
         if (!checkInput(email, password, fName, lName, phone)) {
+            Log.w(TAG, "Register input invalid");
             return;
         }
+        Log.d(TAG, "Registering user");
         viewModel.registerUser(email, password, fName, lName, phone);
     }
 

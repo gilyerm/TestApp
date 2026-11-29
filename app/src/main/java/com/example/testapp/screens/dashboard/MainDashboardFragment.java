@@ -1,6 +1,7 @@
 package com.example.testapp.screens.dashboard;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -118,6 +119,7 @@ public class MainDashboardFragment extends BaseFragment<MainDashboardViewModel> 
         viewModel.getUser().observe(getViewLifecycleOwner(), new Observer<User>() {
             @Override
             public void onChanged(User user) {
+                Log.d(TAG, "User loaded, admin: " + (user != null && user.isAdmin()));
                 if (user != null && user.isAdmin()) {
                     adminCard.setVisibility(View.VISIBLE);
                 } else {
@@ -126,6 +128,7 @@ public class MainDashboardFragment extends BaseFragment<MainDashboardViewModel> 
             }
         });
         String userId = SharedPreferencesUtil.getUserId(requireContext());
+        Log.d(TAG, "Loading user " + userId);
         viewModel.loadUser(userId);
     }
 }

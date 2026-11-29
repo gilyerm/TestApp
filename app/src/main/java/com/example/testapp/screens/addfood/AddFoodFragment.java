@@ -1,6 +1,7 @@
 package com.example.testapp.screens.addfood;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -100,6 +101,7 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
         foodImageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Log.d(TAG, "Picking food image");
                 imagePicker.show();
             }
         });
@@ -113,6 +115,7 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
             @Override
             public void onChanged(Boolean success) {
                 if (success != null && success) {
+                    Log.d(TAG, "Food added");
                     Toast.makeText(getContext(), "Food added successfully", Toast.LENGTH_SHORT).show();
                     foodNameEditText.setText("");
                     foodPriceEditText.setText("");
@@ -125,6 +128,7 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
             @Override
             public void onChanged(String error) {
                 if (error != null) {
+                    Log.e(TAG, "Add food failed: " + error);
                     Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
                 }
             }
@@ -137,9 +141,13 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
     private void addFoodToDatabase() {
         String name = foodNameEditText.getText().toString();
         String priceText = foodPriceEditText.getText().toString();
-        if (!isValid(name, priceText, foodImageView)) return;
+        if (!isValid(name, priceText, foodImageView)) {
+            Log.w(TAG, "Food input invalid");
+            return;
+        }
         String imageBase64 = ImageUtil.convertTo64Base(foodImageView);
         double price = Double.parseDouble(priceText);
+        Log.d(TAG, "Adding food: " + name + ", price " + price);
         viewModel.addFood(name, price, imageBase64);
     }
 

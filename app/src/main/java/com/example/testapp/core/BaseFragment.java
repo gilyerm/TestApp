@@ -1,6 +1,7 @@
 package com.example.testapp.core;
 
 import android.content.Context;
+import android.util.Log;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -50,6 +51,7 @@ public abstract class BaseFragment<T extends BaseViewModel> extends Fragment {
             throw new RuntimeException(context.toString() + " must implement NavigationHost");
         }
         navigationHost = (NavigationHost) context;
+        Log.d(TAG, "onAttach");
     }
 
     /**
@@ -58,6 +60,7 @@ public abstract class BaseFragment<T extends BaseViewModel> extends Fragment {
     @Override
     public void onDetach() {
         super.onDetach();
+        Log.d(TAG, "onDetach");
         navigationHost = null;
     }
 
@@ -68,6 +71,7 @@ public abstract class BaseFragment<T extends BaseViewModel> extends Fragment {
     public void onResume() {
         super.onResume();
         assert navigationHost != null;
+        Log.d(TAG, "onResume");
         navigationHost.setToolbarTitle(getTitle());
         navigationHost.showBackButton(shouldShowBackButton());
     }
