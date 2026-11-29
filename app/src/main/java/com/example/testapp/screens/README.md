@@ -78,4 +78,5 @@ Do not call `getViewModel(BaseViewModel.class)`: `BaseViewModel` is abstract, so
 - **Expose state as `LiveData`.** Keep `MutableLiveData` private; observe with `getViewLifecycleOwner()`.
 - **Navigate through `navigationHost`.** Never start Activities; use `navigateTo(...)` / `goBack()`.
 - **Every fragment has a static `newInstance(...)` factory**; callers use it instead of `new`. Arguments go in a `Bundle` (`setArguments`) inside the factory, not constructor parameters.
+- **Put code in the right lifecycle method.** See [FRAGMENT_LIFECYCLE.md](FRAGMENT_LIFECYCLE.md) for what goes in `onCreate`, `onCreateView`, `onViewCreated` and `onResume`.
 - **One folder per screen.** Name files `<Name>Fragment` / `<Name>ViewModel`, layout `fragment_<name>.xml`.
