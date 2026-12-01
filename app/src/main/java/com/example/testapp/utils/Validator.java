@@ -39,4 +39,18 @@ public class Validator {
     public static boolean isNameValid(@Nullable String name) {
         return name != null && name.length() >= 3;
     }
+
+    /// Check if the price is a positive number
+    /// @param price price text to validate, e.g. "12.5"
+    /// @return true if the price is a positive, finite number, false otherwise
+    public static boolean isPriceValid(@Nullable String price) {
+        if (price == null) return false;
+        try {
+            double value = Double.parseDouble(price);
+            // NaN fails "> 0"; "Infinity" is parsed by parseDouble, so reject it explicitly
+            return value > 0 && !Double.isInfinite(value);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
 }
