@@ -5,6 +5,7 @@ import com.example.testapp.models.Identifiable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
@@ -41,6 +42,12 @@ public interface ICrudService<T extends Identifiable> {
     /// @param id the entity ID
     /// @param callback called with the entity on success, or with an exception on failure
     void getById(@NotNull String id, @NotNull DatabaseCallback<T> callback);
+
+    /// Retrieves the entities with the given IDs.
+    /// Each entity is returned once even if its ID repeats; missing IDs are skipped; order is not kept.
+    /// @param ids the entity IDs (may be empty or contain repeats)
+    /// @param callback called with the found entities on success, or with an exception on failure
+    void getByIds(@NotNull Collection<String> ids, @NotNull DatabaseCallback<List<T>> callback);
 
     /// Retrieves all entities from the table.
     /// @param callback called with the list of entities on success, or with an exception on failure

@@ -8,7 +8,7 @@ ViewModels only use these **interfaces** (given to them by `BaseViewModel`), so 
 
 | Interface | Extends | Methods |
 |:----------|:--------|:--------|
-| `ICrudService<T extends Identifiable>` | — | `generateId()`, `create`, `getById`, `getAll`, `delete`, `update(id, UnaryOperator<T>, callback)` |
+| `ICrudService<T extends Identifiable>` | — | `generateId()`, `create`, `getById`, `getByIds`, `getAll`, `delete`, `update(id, UnaryOperator<T>, callback)` |
 | `IUserService` | `ICrudService<User>` | + `getUserByEmailAndPassword(email, password, cb)` (result is `null` if no match), `checkIfEmailExists(email, cb)` |
 | `IFoodService` | `ICrudService<Food>` | — |
 | `ICartService` | `ICrudService<Cart>` | + `getUserCartList(uid, cb)` |

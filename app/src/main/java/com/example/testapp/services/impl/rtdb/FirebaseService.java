@@ -17,10 +17,15 @@ import com.google.firebase.database.Transaction;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.function.UnaryOperator;
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import java.util.function.Consumer;
 
 /// Generic Firebase Realtime Database implementation of {@link ICrudService}.
@@ -83,6 +88,37 @@ public class FirebaseService<T extends Identifiable> implements ICrudService<T> 
                 callback.onCompleted(snapshot != null ? snapshot.getValue(clazz) : null);
             }
         });
+    }
+
+    /// {@inheritDoc}
+    /// Realtime Database cannot query by a list of keys, so each ID is read separately, in parallel.
+    @Override
+    public final void getByIds(@NotNull Collection<String> ids, @NotNull ICrudService.DatabaseCallback<List<T>> callback) {
+        List<Task<DataSnapshot>> reads = new ArrayList<>();
+        for (String id : new LinkedHashSet<>(ids)) {
+            reads.add(tableReference.child(id).get());
+        }
+        Tasks.<DataSnapshot>whenAllSuccess(reads)
+                .addOnSuccessListener(new OnSuccessListener<List<DataSnapshot>>() {
+                    @Override
+                    public void onSuccess(List<DataSnapshot> snapshots) {
+                        List<T> list = new ArrayList<>();
+                        for (DataSnapshot snapshot : snapshots) {
+                            T item = snapshot.getValue(clazz);
+                            if (item != null) {
+                                list.add(item);
+                            }
+                        }
+                        callback.onCompleted(list);
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.e(TAG, "Error getting data by IDs", e);
+                        callback.onFailed(e);
+                    }
+                });
     }
 
     /// {@inheritDoc}

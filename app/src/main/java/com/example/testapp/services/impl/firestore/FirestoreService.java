@@ -14,10 +14,15 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.function.UnaryOperator;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.firestore.FieldPath;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.Transaction;
 import com.google.firebase.firestore.FirebaseFirestoreException;
@@ -34,6 +39,8 @@ import androidx.annotation.NonNull;
 public class FirestoreService<T extends Identifiable> implements ICrudService<T> {
 
     private static final String TAG = "FirestoreService";
+    /// Firestore allows at most 30 values in one {@code whereIn} query.
+    private static final int MAX_IDS_PER_QUERY = 30;
     private final FirebaseFirestore db;
     private final CollectionReference collectionReference;
     private final String collectionName;
@@ -96,6 +103,42 @@ public class FirestoreService<T extends Identifiable> implements ICrudService<T>
                     @Override
                     public void onFailure(@NonNull Exception e) {
                         Log.e(TAG, "Error getting document from " + collectionName, e);
+                        callback.onFailed(e);
+                    }
+                });
+    }
+
+    /// {@inheritDoc}
+    /// Queries the IDs in groups of {@link #MAX_IDS_PER_QUERY}, in parallel.
+    @Override
+    public final void getByIds(@NotNull Collection<String> ids, @NotNull DatabaseCallback<List<T>> callback) {
+        List<String> uniqueIds = new ArrayList<>(new LinkedHashSet<>(ids));
+        List<Task<QuerySnapshot>> queries = new ArrayList<>();
+        for (int start = 0; start < uniqueIds.size(); start += MAX_IDS_PER_QUERY) {
+            List<String> chunk = uniqueIds.subList(start, Math.min(start + MAX_IDS_PER_QUERY, uniqueIds.size()));
+            queries.add(collectionReference.whereIn(FieldPath.documentId(), chunk).get());
+        }
+        // with no IDs there are no queries, and this succeeds with an empty list
+        Tasks.<QuerySnapshot>whenAllSuccess(queries)
+                .addOnSuccessListener(new OnSuccessListener<List<QuerySnapshot>>() {
+                    @Override
+                    public void onSuccess(List<QuerySnapshot> results) {
+                        List<T> list = new ArrayList<>();
+                        for (QuerySnapshot querySnapshot : results) {
+                            for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
+                                T item = doc.toObject(clazz);
+                                if (item != null) {
+                                    list.add(item);
+                                }
+                            }
+                        }
+                        callback.onCompleted(list);
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Log.e(TAG, "Error getting documents by IDs from " + collectionName, e);
                         callback.onFailed(e);
                     }
                 });
