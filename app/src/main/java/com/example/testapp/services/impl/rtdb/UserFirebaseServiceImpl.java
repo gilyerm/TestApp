@@ -1,5 +1,7 @@
 package com.example.testapp.services.impl.rtdb;
 
+import android.util.Log;
+
 import com.example.testapp.models.User;
 import com.example.testapp.services.IUserService;
 import com.google.firebase.database.DataSnapshot;
@@ -33,6 +35,7 @@ public class UserFirebaseServiceImpl extends BaseFirebaseService<User> implement
                     @Override
                     public void onComplete(@NonNull Task<DataSnapshot> task) {
                         if (!task.isSuccessful()) {
+                            Log.e(TAG, "Error finding user by email and password", task.getException());
                             callback.onFailed(task.getException());
                             return;
                         }
@@ -64,6 +67,7 @@ public class UserFirebaseServiceImpl extends BaseFirebaseService<User> implement
                     @Override
                     public void onComplete(@NonNull Task<DataSnapshot> task) {
                         if (!task.isSuccessful()) {
+                            Log.e(TAG, "Error checking if email exists", task.getException());
                             callback.onFailed(task.getException());
                             return;
                         }

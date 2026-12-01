@@ -66,6 +66,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
         tableReference.child(item.getId()).setValue(item, new DatabaseReference.CompletionListener() {
             @Override
             public void onComplete(@Nullable DatabaseError error, @NonNull DatabaseReference ref) {
+                if (error != null) Log.e(TAG, "Error creating data", error.toException());
                 if (callback == null) return;
                 if (error != null) callback.onFailed(error.toException());
                 else callback.onCompleted(null);
@@ -156,6 +157,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
         tableReference.child(id).removeValue(new DatabaseReference.CompletionListener() {
             @Override
             public void onComplete(@Nullable DatabaseError error, @NonNull DatabaseReference ref) {
+                if (error != null) Log.e(TAG, "Error deleting data", error.toException());
                 if (callback == null) return;
                 if (error != null) callback.onFailed(error.toException());
                 else callback.onCompleted(null);

@@ -1,5 +1,7 @@
 package com.example.testapp.services.impl.rtdb;
 
+import android.util.Log;
+
 import com.example.testapp.models.Cart;
 import com.example.testapp.services.ICartService;
 import com.google.firebase.database.DataSnapshot;
@@ -33,6 +35,7 @@ public class CartFirebaseServiceImpl extends BaseFirebaseService<Cart> implement
                     @Override
                     public void onComplete(@NonNull Task<DataSnapshot> task) {
                         if (!task.isSuccessful()) {
+                            Log.e(TAG, "Error fetching carts for user: " + uid, task.getException());
                             callback.onFailed(task.getException());
                             return;
                         }
