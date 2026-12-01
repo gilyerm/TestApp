@@ -67,13 +67,13 @@ public class FoodItemsFragment extends BaseFragment<FoodItemsViewModel> {
                 }
             }
         });
-        viewModel.getErrorMessage().observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String error) {
-                if (error != null) {
-                    Log.e(TAG, "Load foods failed: " + error);
-                    Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
-                }
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
         });
         viewModel.loadFoods();

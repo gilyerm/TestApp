@@ -12,8 +12,6 @@ import java.util.List;
  */
 public class FoodItemsViewModel extends BaseViewModel {
     private final MutableLiveData<List<Food>> foods = new MutableLiveData<>();
-    private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
-
     /**
      * Gets the LiveData containing the list of food items.
      *
@@ -21,15 +19,6 @@ public class FoodItemsViewModel extends BaseViewModel {
      */
     public LiveData<List<Food>> getFoods() {
         return foods;
-    }
-
-    /**
-     * Gets the LiveData containing any error messages.
-     *
-     * @return the LiveData containing the error message
-     */
-    public LiveData<String> getErrorMessage() {
-        return errorMessage;
     }
 
     /**
@@ -44,7 +33,7 @@ public class FoodItemsViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                errorMessage.postValue(e.getMessage() != null ? e.getMessage() : "Failed to load foods");
+                postError("Failed to load food items");
             }
         });
     }

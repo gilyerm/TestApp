@@ -90,15 +90,15 @@ public class RegisterFragment extends BaseFragment<RegisterViewModel> {
                 }
             }
         });
-        viewModel.getRegisterError().observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String error) {
-                if (error != null) {
-                    Log.e(TAG, "Register failed: " + error);
-                    Toast.makeText(requireContext(), error, Toast.LENGTH_SHORT).show();
-                    if (error.equals("Failed to register user")) {
-                        SharedPreferencesUtil.signOutUser(requireContext());
-                    }
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+                if (RegisterViewModel.ERROR_REGISTER.equals(message)) {
+                    SharedPreferencesUtil.signOutUser(requireContext());
                 }
             }
         });

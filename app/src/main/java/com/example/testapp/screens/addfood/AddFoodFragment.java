@@ -15,6 +15,7 @@ import com.example.testapp.R;
 import com.example.testapp.core.BaseFragment;
 import com.example.testapp.utils.ImagePicker;
 import com.example.testapp.utils.ImageUtil;
+import com.example.testapp.utils.Validator;
 import androidx.lifecycle.Observer;
 import java.util.function.Supplier;
 
@@ -104,8 +105,9 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
             @Override
             public void onChanged(Boolean success) {
                 if (success != null && success) {
+                    viewModel.clearFoodAdded(); // handle it only once
                     Log.d(TAG, "Food added");
-                    Toast.makeText(getContext(), "Food added successfully", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), "Food added successfully", Toast.LENGTH_SHORT).show();
                     foodNameEditText.setText("");
                     foodPriceEditText.setText("");
                     foodImageView.setImageBitmap(null);
@@ -113,13 +115,13 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
                 }
             }
         });
-        viewModel.getErrorMessage().observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String error) {
-                if (error != null) {
-                    Log.e(TAG, "Add food failed: " + error);
-                    Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
-                }
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -165,13 +167,13 @@ public class AddFoodFragment extends BaseFragment<AddFoodViewModel> {
             foodNameEditText.requestFocus();
             return false;
         }
-        if (priceText.isEmpty()) {
-            foodPriceEditText.setError("Price is required");
+        if (!Validator.isPriceValid(priceText)) {
+            foodPriceEditText.setError("Price must be a positive number");
             foodPriceEditText.requestFocus();
             return false;
         }
         if (foodImageView.getTag() != null) {
-            Toast.makeText(getContext(), "Image is required", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Image is required", Toast.LENGTH_SHORT).show();
             return false;
         }
         return true;

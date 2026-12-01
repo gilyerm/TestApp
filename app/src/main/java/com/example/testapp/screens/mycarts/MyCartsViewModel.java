@@ -23,13 +23,6 @@ public class MyCartsViewModel extends BaseViewModel {
      * LiveData indicating whether carts are currently loading.
      */
     public LiveData<Boolean> isLoading = _isLoading;
-    private final MutableLiveData<String> _error = new MutableLiveData<>();
-
-    /**
-     * LiveData containing any error messages.
-     */
-    public LiveData<String> error = _error;
-
     /**
      * Loads the carts associated with the specified user.
      *
@@ -46,7 +39,7 @@ public class MyCartsViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                _error.postValue("Failed to load carts");
+                postError("Failed to load carts");
                 _isLoading.postValue(false);
             }
         });

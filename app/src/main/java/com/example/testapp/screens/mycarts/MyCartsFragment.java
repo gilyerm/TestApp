@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import androidx.annotation.NonNull;
@@ -53,7 +54,18 @@ public class MyCartsFragment extends BaseFragment<MyCartsViewModel> {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_my_carts, container, false);
+        return inflater.inflate(R.layout.fragment_my_carts, container, false);
+    }
+
+    /**
+     * Called immediately after onCreateView() has returned, but before any saved state has been restored in to the view.
+     *
+     * @param view               The View returned by onCreateView().
+     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
+     */
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
         recyclerView = view.findViewById(R.id.recycler_view_carts);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         progressBar = view.findViewById(R.id.my_cart_progress_bar);
@@ -73,18 +85,6 @@ public class MyCartsFragment extends BaseFragment<MyCartsViewModel> {
             }
         });
         recyclerView.setAdapter(cartAdapter);
-        return view;
-    }
-
-    /**
-     * Called immediately after onCreateView() has returned, but before any saved state has been restored in to the view.
-     *
-     * @param view               The View returned by onCreateView().
-     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
-     */
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
         viewModel = getViewModel(MyCartsViewModel.class);
         viewModel.carts.observe(getViewLifecycleOwner(), new Observer<List<Cart>>() {
             @Override
@@ -104,6 +104,15 @@ public class MyCartsFragment extends BaseFragment<MyCartsViewModel> {
             @Override
             public void onChanged(Boolean loading) {
                 progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);
+            }
+        });
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
+            @Override
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
         });
         String userId = SharedPreferencesUtil.getUserId(requireContext());

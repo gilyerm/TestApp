@@ -45,18 +45,7 @@ public class AllCartsFragment extends BaseFragment<AllCartsViewModel> {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_all_carts, container, false);
-        RecyclerView recyclerView = view.findViewById(R.id.recycler_view_carts);
-        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        cartAdapter = new CartAdapter(new CartAdapter.CartClickListener() {
-            @Override
-            public void onCartClick(Cart cart) {
-                Log.d(TAG, "Cart clicked: " + cart.getId());
-                navigationHost.navigateTo(CartDetailFragment.newInstance(cart.getId()), true);
-            }
-        });
-        recyclerView.setAdapter(cartAdapter);
-        return view;
+        return inflater.inflate(R.layout.fragment_all_carts, container, false);
     }
 
     /**
@@ -68,6 +57,16 @@ public class AllCartsFragment extends BaseFragment<AllCartsViewModel> {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        RecyclerView recyclerView = view.findViewById(R.id.recycler_view_carts);
+        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        cartAdapter = new CartAdapter(new CartAdapter.CartClickListener() {
+            @Override
+            public void onCartClick(Cart cart) {
+                Log.d(TAG, "Cart clicked: " + cart.getId());
+                navigationHost.navigateTo(CartDetailFragment.newInstance(cart.getId()), true);
+            }
+        });
+        recyclerView.setAdapter(cartAdapter);
         viewModel = getViewModel(AllCartsViewModel.class);
         viewModel.carts.observe(getViewLifecycleOwner(), new Observer<List<Cart>>() {
             @Override
@@ -76,11 +75,13 @@ public class AllCartsFragment extends BaseFragment<AllCartsViewModel> {
                 cartAdapter.setItems(carts);
             }
         });
-        viewModel.error.observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String errorMsg) {
-                Log.e(TAG, errorMsg);
-                Toast.makeText(requireContext(), errorMsg, Toast.LENGTH_SHORT).show();
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
         });
         viewModel.loadAllCarts();

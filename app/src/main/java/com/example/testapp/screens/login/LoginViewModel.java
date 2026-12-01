@@ -22,17 +22,6 @@ public class LoginViewModel extends BaseViewModel {
         return _loginSuccess;
     }
 
-    private final MutableLiveData<String> _loginError = new MutableLiveData<>();
-
-    /**
-     * Gets the LiveData for login error events.
-     *
-     * @return the LiveData containing the error message
-     */
-    public LiveData<String> getLoginError() {
-        return _loginError;
-    }
-
     /**
      * Attempts to log in a user with the provided email and password.
      *
@@ -44,7 +33,7 @@ public class LoginViewModel extends BaseViewModel {
             @Override
             public void onCompleted(@Nullable User user) {
                 if (user == null) {
-                    _loginError.postValue("Invalid email or password");
+                    postError("Invalid email or password");
                     return;
                 }
                 _loginSuccess.postValue(user);
@@ -52,7 +41,7 @@ public class LoginViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                _loginError.postValue("Invalid email or password");
+                postError("Invalid email or password");
             }
         });
     }

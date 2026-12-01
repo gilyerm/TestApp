@@ -11,8 +11,6 @@ import com.example.testapp.services.ICrudService.DatabaseCallback;
  */
 public class AddFoodViewModel extends BaseViewModel {
     private final MutableLiveData<Boolean> foodAddedSuccessfully = new MutableLiveData<>();
-    private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
-
     /**
      * Gets the LiveData indicating if the food was added successfully.
      *
@@ -23,12 +21,10 @@ public class AddFoodViewModel extends BaseViewModel {
     }
 
     /**
-     * Gets the LiveData containing any error messages.
-     *
-     * @return the LiveData containing the error message
+     * Resets the "food added" flag after the screen handled it, so it is handled only once.
      */
-    public LiveData<String> getErrorMessage() {
-        return errorMessage;
+    public void clearFoodAdded() {
+        foodAddedSuccessfully.setValue(false);
     }
 
     /**
@@ -49,7 +45,7 @@ public class AddFoodViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                errorMessage.postValue(e.getMessage() != null ? e.getMessage() : "Failed to add food");
+                postError("Failed to add food");
             }
         });
     }

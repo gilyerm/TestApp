@@ -10,6 +10,9 @@ import com.example.testapp.services.ICrudService.DatabaseCallback;
  * ViewModel for handling user registration.
  */
 public class RegisterViewModel extends BaseViewModel {
+    /// the fragment reacts to this error (signs the user out), so it is compared by constant, not by retyped text
+    public static final String ERROR_REGISTER = "Failed to register user";
+
     private final MutableLiveData<User> _registerSuccess = new MutableLiveData<>();
 
     /**
@@ -19,17 +22,6 @@ public class RegisterViewModel extends BaseViewModel {
      */
     public LiveData<User> getRegisterSuccess() {
         return _registerSuccess;
-    }
-
-    private final MutableLiveData<String> _registerError = new MutableLiveData<>();
-
-    /**
-     * Gets the LiveData for registration error events.
-     *
-     * @return the LiveData containing the error message
-     */
-    public LiveData<String> getRegisterError() {
-        return _registerError;
     }
 
     /**
@@ -48,7 +40,7 @@ public class RegisterViewModel extends BaseViewModel {
             @Override
             public void onCompleted(Boolean exists) {
                 if (exists != null && exists) {
-                    _registerError.postValue("Email already exists");
+                    postError("Email already exists");
                 } else {
                     createUserInDatabase(user);
                 }
@@ -56,7 +48,7 @@ public class RegisterViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                _registerError.postValue("Failed to check if email exists");
+                postError("Failed to check if email exists");
             }
         });
     }
@@ -75,7 +67,7 @@ public class RegisterViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                _registerError.postValue("Failed to register user");
+                postError(ERROR_REGISTER);
             }
         });
     }

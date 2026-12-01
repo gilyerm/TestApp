@@ -45,6 +45,8 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
     private String selectedUid;
     private User selectedUser;
     private boolean isCurrentUser = false;
+    /// true when the logged-in user (the one viewing this screen) is an admin
+    private boolean isViewerAdmin = false;
 
     /**
      * Creates a new instance of UserProfileFragment.
@@ -102,12 +104,23 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_user_profile, container, false);
+        return inflater.inflate(R.layout.fragment_user_profile, container, false);
+    }
+
+    /**
+     * Called immediately after onCreateView() has returned, but before any saved state has been restored in to the view.
+     *
+     * @param view               The View returned by onCreateView().
+     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
+     */
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
         User currentUser = SharedPreferencesUtil.getUser(requireContext());
         if (currentUser == null) {
             Log.w(TAG, "No logged-in user, going back");
             navigationHost.goBack();
-            return view;
+            return;
         }
         if (getArguments() != null) {
             selectedUid = getArguments().getString(ARG_USER_UID);
@@ -116,11 +129,12 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
             selectedUid = currentUser.getId();
         }
         isCurrentUser = selectedUid.equals(currentUser.getId());
-        if (!currentUser.isAdmin() && !isCurrentUser) {
+        isViewerAdmin = currentUser.isAdmin();
+        if (!isViewerAdmin && !isCurrentUser) {
             Log.w(TAG, "Not authorized to view user " + selectedUid);
-            Toast.makeText(getContext(), "You are not authorized to view this profile", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "You are not authorized to view this profile", Toast.LENGTH_SHORT).show();
             navigationHost.goBack();
-            return view;
+            return;
         }
         etUserFirstName = view.findViewById(R.id.et_user_first_name);
         etUserLastName = view.findViewById(R.id.et_user_last_name);
@@ -160,7 +174,6 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
         setupObservers();
         Log.d(TAG, "Loading user " + selectedUid);
         viewModel.loadUser(selectedUid);
-        return view;
     }
 
     /**
@@ -214,12 +227,14 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
                 }
             }
         });
-        viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String error) {
-                Log.e(TAG, error);
-                Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
-                if (error.equals("User profile not found")) {
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+                if (UserProfileViewModel.ERROR_USER_NOT_FOUND.equals(message)) {
                     navigationHost.goBack();
                 }
             }
@@ -228,8 +243,9 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
             @Override
             public void onChanged(Boolean success) {
                 if (Boolean.TRUE.equals(success)) {
+                    viewModel.clearUpdateSuccess(); // handle it only once
                     Log.d(TAG, "Profile updated");
-                    Toast.makeText(getContext(), "Profile updated successfully", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), "Profile updated successfully", Toast.LENGTH_SHORT).show();
                     pendingImageBase64 = null;
                     viewModel.loadUser(selectedUid);
                 }
@@ -242,6 +258,11 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
      */
     private void updateUserProfile() {
         if (selectedUser == null) return;
+        if (!isCurrentUser && !isViewerAdmin) {
+            Log.w(TAG, "Not allowed to update user " + selectedUid);
+            Toast.makeText(requireContext(), "You are not allowed to update this profile", Toast.LENGTH_SHORT).show();
+            return;
+        }
         String firstName = etUserFirstName.getText().toString();
         String lastName = etUserLastName.getText().toString();
         String phone = etUserPhone.getText().toString();
@@ -259,11 +280,6 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
         if (pendingImageBase64 != null) {
             selectedUser.setImageBase64(pendingImageBase64);
         }
-        if (!isCurrentUser && !selectedUser.isAdmin()) {
-            Log.w(TAG, "Not allowed to update user " + selectedUid);
-            Toast.makeText(getContext(), "You can only update your own profile", Toast.LENGTH_SHORT).show();
-            return;
-        }
         Log.d(TAG, "Updating user " + selectedUid);
         viewModel.updateUser(selectedUser);
     }
@@ -280,27 +296,27 @@ public class UserProfileFragment extends BaseFragment<UserProfileViewModel> {
      */
     private boolean isValid(String firstName, String lastName, String phone, String email, String password) {
         if (!Validator.isNameValid(firstName)) {
-            etUserFirstName.setError("First name is required");
+            etUserFirstName.setError("First name must be at least 3 characters long");
             etUserFirstName.requestFocus();
             return false;
         }
         if (!Validator.isNameValid(lastName)) {
-            etUserLastName.setError("Last name is required");
+            etUserLastName.setError("Last name must be at least 3 characters long");
             etUserLastName.requestFocus();
             return false;
         }
         if (!Validator.isPhoneValid(phone)) {
-            etUserPhone.setError("Phone number is required");
+            etUserPhone.setError("Phone number must be at least 10 characters long");
             etUserPhone.requestFocus();
             return false;
         }
         if (!Validator.isEmailValid(email)) {
-            etUserEmail.setError("Email is required");
+            etUserEmail.setError("Invalid email address");
             etUserEmail.requestFocus();
             return false;
         }
         if (!Validator.isPasswordValid(password)) {
-            etUserPassword.setError("Password is required");
+            etUserPassword.setError("Password must be at least 6 characters long");
             etUserPassword.requestFocus();
             return false;
         }

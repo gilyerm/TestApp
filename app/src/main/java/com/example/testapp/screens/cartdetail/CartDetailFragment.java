@@ -16,8 +16,8 @@ import com.example.testapp.R;
 import com.example.testapp.adapters.FoodsAdapter;
 import com.example.testapp.core.BaseFragment;
 import com.example.testapp.models.Cart;
-import java.util.Locale;
 import androidx.lifecycle.Observer;
+import java.util.Locale;
 
 /**
  * CartDetailFragment displays the details of a specific cart.
@@ -56,14 +56,7 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_cart_detail, container, false);
-        tvCartTitle = view.findViewById(R.id.tv_cart_title);
-        tvCartTotalAmount = view.findViewById(R.id.tv_cart_total_items);
-        tvCartTotalPrice = view.findViewById(R.id.tv_cart_total_price);
-        rvCartItems = view.findViewById(R.id.rv_cart_items);
-        rvCartItems.setLayoutManager(new LinearLayoutManager(requireContext()));
-        progressBar = view.findViewById(R.id.cart_detail_progress_bar);
-        return view;
+        return inflater.inflate(R.layout.fragment_cart_detail, container, false);
     }
 
     /**
@@ -75,6 +68,12 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        tvCartTitle = view.findViewById(R.id.tv_cart_title);
+        tvCartTotalAmount = view.findViewById(R.id.tv_cart_total_items);
+        tvCartTotalPrice = view.findViewById(R.id.tv_cart_total_price);
+        rvCartItems = view.findViewById(R.id.rv_cart_items);
+        rvCartItems.setLayoutManager(new LinearLayoutManager(requireContext()));
+        progressBar = view.findViewById(R.id.cart_detail_progress_bar);
         viewModel = getViewModel(CartDetailViewModel.class);
         Bundle args = getArguments();
         String cartId = args != null ? args.getString(ARG_CART_ID) : null;
@@ -92,11 +91,13 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
                 rvCartItems.setVisibility(isLoading ? View.GONE : View.VISIBLE);
             }
         });
-        viewModel.error.observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String errorMsg) {
-                Log.e(TAG, errorMsg);
-                Toast.makeText(requireContext(), errorMsg, Toast.LENGTH_SHORT).show();
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
                 navigationHost.goBack();
             }
         });
@@ -125,7 +126,7 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
         Log.d(TAG, "Cart loaded: " + cart.getFoods().size() + " items");
         tvCartTitle.setText(cart.getTitle());
         tvCartTotalAmount.setText(String.valueOf(cart.getFoods().size()));
-        tvCartTotalPrice.setText(String.format(Locale.getDefault(), "₪%.2f", cart.getTotalPrice()));
+        tvCartTotalPrice.setText(String.format(Locale.getDefault(), "$%.2f", cart.getTotalPrice()));
         FoodsAdapter foodsAdapter = new FoodsAdapter();
         foodsAdapter.setFoods(cart.getFoods());
         rvCartItems.setAdapter(foodsAdapter);

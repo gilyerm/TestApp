@@ -12,8 +12,10 @@ import java.util.function.UnaryOperator;
  * ViewModel for managing and viewing the user's profile.
  */
 public class UserProfileViewModel extends BaseViewModel {
+    /// the fragment reacts to this error (goes back), so it is compared by constant, not by retyped text
+    public static final String ERROR_USER_NOT_FOUND = "User profile not found";
+
     private final MutableLiveData<User> userLiveData = new MutableLiveData<>();
-    private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
     private final MutableLiveData<Boolean> updateSuccessLiveData = new MutableLiveData<>();
 
     /**
@@ -24,18 +26,18 @@ public class UserProfileViewModel extends BaseViewModel {
     public LiveData<User> getUserLiveData() { return userLiveData; }
 
     /**
-     * Gets the LiveData containing any error messages.
-     *
-     * @return the LiveData containing the error message
-     */
-    public LiveData<String> getErrorLiveData() { return errorLiveData; }
-
-    /**
      * Gets the LiveData indicating if the user profile was successfully updated.
      *
      * @return the LiveData with the update success status
      */
     public LiveData<Boolean> getUpdateSuccessLiveData() { return updateSuccessLiveData; }
+
+    /**
+     * Resets the "update succeeded" flag after the screen handled it, so it is handled only once.
+     */
+    public void clearUpdateSuccess() {
+        updateSuccessLiveData.setValue(false);
+    }
 
     /**
      * Loads the user profile details for the specified user ID.
@@ -49,13 +51,13 @@ public class UserProfileViewModel extends BaseViewModel {
                 if (user != null) {
                     userLiveData.postValue(user);
                 } else {
-                    errorLiveData.postValue("User profile not found");
+                    postError(ERROR_USER_NOT_FOUND);
                 }
             }
 
             @Override
             public void onFailed(Exception e) {
-                errorLiveData.postValue("Error getting user profile");
+                postError("Failed to load user profile");
             }
         });
     }
@@ -79,7 +81,7 @@ public class UserProfileViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                errorLiveData.postValue("Failed to update profile");
+                postError("Failed to update profile");
             }
         });
     }

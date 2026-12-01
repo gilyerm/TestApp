@@ -47,7 +47,18 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_users_list, container, false);
+        return inflater.inflate(R.layout.fragment_users_list, container, false);
+    }
+
+    /**
+     * Called immediately after onCreateView() has returned, but before any saved state has been restored in to the view.
+     *
+     * @param view               The View returned by onCreateView().
+     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
+     */
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
         RecyclerView usersList = view.findViewById(R.id.rv_users_list);
         tvUserCount = view.findViewById(R.id.tv_user_count);
         usersList.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -66,7 +77,6 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
         usersList.setAdapter(userAdapter);
         viewModel = getViewModel(UsersListViewModel.class);
         setupObservers();
-        return view;
     }
 
     /**
@@ -101,11 +111,13 @@ public class UsersListFragment extends BaseFragment<UsersListViewModel> {
                 tvUserCount.setText("Total users: " + users.size());
             }
         });
-        viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String error) {
-                Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
-                Log.e(TAG, error);
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
         });
     }

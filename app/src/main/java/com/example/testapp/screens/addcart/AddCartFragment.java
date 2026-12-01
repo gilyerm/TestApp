@@ -22,8 +22,8 @@ import com.example.testapp.models.Food;
 import com.example.testapp.utils.SharedPreferencesUtil;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
+import java.util.List;
 import androidx.lifecycle.Observer;
 import android.widget.AdapterView;
 
@@ -61,7 +61,18 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_add_cart, container, false);
+        return inflater.inflate(R.layout.fragment_add_cart, container, false);
+    }
+
+    /**
+     * Called immediately after onCreateView() has returned, but before any saved state has been restored in to the view.
+     *
+     * @param view               The View returned by onCreateView().
+     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
+     */
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
         addButton = view.findViewById(R.id.btn_add_cart);
         createCartButton = view.findViewById(R.id.btn_create_add_cart);
         etCartName = view.findViewById(R.id.edit_text_cart_name);
@@ -78,7 +89,7 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
                 View view = super.getView(position, convertView, parent);
                 Food food = getItem(position);
                 if (food != null && view instanceof TextView) {
-                    ((TextView) view).setText(food.getName() + " - $" + String.format(Locale.getDefault(), "%.2f", food.getPrice()));
+                    ((TextView) view).setText(formatFood(food));
                 }
                 return view;
             }
@@ -88,7 +99,7 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
                 View view = super.getDropDownView(position, convertView, parent);
                 Food food = getItem(position);
                 if (food != null && view instanceof TextView) {
-                    ((TextView) view).setText(food.getName() + " - $" + String.format(Locale.getDefault(), "%.2f", food.getPrice()));
+                    ((TextView) view).setText(formatFood(food));
                 }
                 return view;
             }
@@ -120,18 +131,6 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
                 createCart();
             }
         });
-        return view;
-    }
-
-    /**
-     * Called immediately after onCreateView() has returned, but before any saved state has been restored in to the view.
-     *
-     * @param view               The View returned by onCreateView().
-     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
-     */
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
         viewModel = getViewModel(AddCartViewModel.class);
         viewModel.foods.observe(getViewLifecycleOwner(), new Observer<List<Food>>() {
             @Override
@@ -163,11 +162,13 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
                 }
             }
         });
-        viewModel.error.observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String errorMsg) {
-                Log.e(TAG, errorMsg);
-                Toast.makeText(requireContext(), errorMsg, Toast.LENGTH_SHORT).show();
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
         });
         viewModel.loadFoods();
@@ -182,6 +183,17 @@ public class AddCartFragment extends BaseFragment<AddCartViewModel> {
     @Override
     protected String getTitle() {
         return "Add Cart";
+    }
+
+    /**
+     * Formats a food for the dropdown, e.g. "Pizza - $12.50".
+     *
+     * @param food the food to format
+     * @return the name and price of the food
+     */
+    @NonNull
+    private String formatFood(@NonNull Food food) {
+        return food.getName() + " - " + String.format(Locale.getDefault(), "$%.2f", food.getPrice());
     }
 
     /**

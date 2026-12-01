@@ -15,9 +15,9 @@ import com.example.testapp.models.Identifiable;
 import com.example.testapp.utils.ImageUtil;
 
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.List;
 import java.util.Objects;
-import java.util.Locale;
 
 /// Adapter for the foods recycler view.
 /// Foods with the same ID are grouped into one row that shows the image, name, quantity, unit price and line total.

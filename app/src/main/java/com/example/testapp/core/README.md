@@ -38,6 +38,27 @@ navigationHost.navigateTo(MyCartsFragment.newInstance(), true);
 
 Sets the protected `databaseService` field from `DatabaseService.getInstance()`. Screen ViewModels extend it and need no constructor.
 
+It also holds the screen's error message:
+
+- **`postError(String)`** — protected; call it from the ViewModel (any thread) to report an error.
+- **`getError()`** — `LiveData<String>` the fragment observes; the value is `null` when there is no error.
+- **`clearError()`** — the fragment calls it after showing the error, so a rotation or back-press does not show it again.
+
+```java
+// ViewModel
+postError("Invalid email or password");
+
+// Fragment
+viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
+    @Override
+    public void onChanged(String message) {
+        if (message == null) return;
+        viewModel.clearError();
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+    }
+});
+```
+
 ```java
 public class LoginViewModel extends BaseViewModel { ... }
 

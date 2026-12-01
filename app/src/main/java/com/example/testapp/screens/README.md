@@ -37,7 +37,7 @@ public class UsersListViewModel extends BaseViewModel {
     public void loadUsers() {
         databaseService.getUserService().getAll(new ICrudService.DatabaseCallback<>() {
             @Override public void onCompleted(List<User> list) { users.postValue(list); }
-            @Override public void onFailed(Exception e) { /* post an error */ }
+            @Override public void onFailed(Exception e) { postError("Failed to load users"); }
         });
     }
 }
@@ -76,6 +76,7 @@ Do not call `getViewModel(BaseViewModel.class)`: `BaseViewModel` is abstract, so
 
 - **Fragments only show data.** Rendering and forwarding clicks only; database calls belong in the ViewModel.
 - **Expose state as `LiveData`.** Keep `MutableLiveData` private; observe with `getViewLifecycleOwner()`.
+- **Report errors with `postError("…")`** from the ViewModel. The fragment observes `viewModel.getError()`, shows the message and calls `viewModel.clearError()` so it appears only once. When a fragment must react to one specific error, compare it to a constant in the ViewModel (`RegisterViewModel.ERROR_REGISTER.equals(message)`), never to retyped text.
 - **Navigate through `navigationHost`.** Never start Activities; use `navigateTo(...)` / `goBack()`.
 - **Every fragment has a static `newInstance(...)` factory**; callers use it instead of `new`. Arguments go in a `Bundle` (`setArguments`) inside the factory, not constructor parameters.
 - **Put code in the right lifecycle method.** See [FRAGMENT_LIFECYCLE.md](FRAGMENT_LIFECYCLE.md) for what goes in `onCreate`, `onCreateView`, `onViewCreated` and `onResume`.

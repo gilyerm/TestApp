@@ -87,15 +87,15 @@ public class LoginFragment extends BaseFragment<LoginViewModel> {
                 }
             }
         });
-        viewModel.getLoginError().observe(getViewLifecycleOwner(), new Observer<String>() {
+        viewModel.getError().observe(getViewLifecycleOwner(), new Observer<String>() {
             @Override
-            public void onChanged(String error) {
-                if (error != null) {
-                    Log.e(TAG, "Login failed: " + error);
-                    etPassword.setError(error);
-                    etPassword.requestFocus();
-                    SharedPreferencesUtil.signOutUser(requireContext());
-                }
+            public void onChanged(String message) {
+                if (message == null) return;
+                viewModel.clearError(); // show each error only once
+                Log.e(TAG, message);
+                etPassword.setError(message);
+                etPassword.requestFocus();
+                SharedPreferencesUtil.signOutUser(requireContext());
             }
         });
     }

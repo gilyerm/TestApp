@@ -25,12 +25,6 @@ public class AddCartViewModel extends BaseViewModel {
      * LiveData indicating whether the cart was successfully created.
      */
     public LiveData<Boolean> cartCreated = _cartCreated;
-    private final MutableLiveData<String> _error = new MutableLiveData<>();
-
-    /**
-     * LiveData containing any error messages.
-     */
-    public LiveData<String> error = _error;
     private final MutableLiveData<List<Food>> _selectedFoods = new MutableLiveData<>(new ArrayList<>());
 
     /**
@@ -51,7 +45,7 @@ public class AddCartViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                _error.postValue("Failed to load food items");
+                postError("Failed to load food items");
             }
         });
     }
@@ -77,11 +71,11 @@ public class AddCartViewModel extends BaseViewModel {
     public void createCart(String cartName, String userId) {
         List<Food> selectedFoods = new ArrayList<>(_selectedFoods.getValue());
         if (cartName.isEmpty()) {
-            _error.postValue("Cart name cannot be empty");
+            postError("Cart name cannot be empty");
             return;
         }
         if (selectedFoods.isEmpty()) {
-            _error.postValue("Please add some food to the cart");
+            postError("Please add some food to the cart");
             return;
         }
         String cartId = databaseService.getCartService().generateId();
@@ -95,7 +89,7 @@ public class AddCartViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                _error.postValue("Failed to create cart");
+                postError("Failed to create cart");
             }
         });
     }

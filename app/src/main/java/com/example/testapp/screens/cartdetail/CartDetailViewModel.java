@@ -22,13 +22,6 @@ public class CartDetailViewModel extends BaseViewModel {
      * LiveData indicating whether the cart details are currently loading.
      */
     public LiveData<Boolean> isLoading = _isLoading;
-    private final MutableLiveData<String> _error = new MutableLiveData<>();
-
-    /**
-     * LiveData containing any error messages.
-     */
-    public LiveData<String> error = _error;
-
     /**
      * Loads the details of a cart using its ID.
      *
@@ -40,7 +33,7 @@ public class CartDetailViewModel extends BaseViewModel {
             @Override
             public void onCompleted(Cart cart) {
                 if (cart == null) {
-                    _error.postValue("Cart not found");
+                    postError("Cart not found");
                 } else {
                     _cart.postValue(cart);
                 }
@@ -49,7 +42,7 @@ public class CartDetailViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                _error.postValue("Failed to load cart");
+                postError("Failed to load cart");
                 _isLoading.postValue(false);
             }
         });

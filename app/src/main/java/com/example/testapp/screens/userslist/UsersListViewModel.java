@@ -12,8 +12,6 @@ import java.util.List;
  */
 public class UsersListViewModel extends BaseViewModel {
     private final MutableLiveData<List<User>> usersLiveData = new MutableLiveData<>();
-    private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
-
     /**
      * Gets the LiveData containing the list of users.
      *
@@ -21,15 +19,6 @@ public class UsersListViewModel extends BaseViewModel {
      */
     public LiveData<List<User>> getUsersLiveData() {
         return usersLiveData;
-    }
-
-    /**
-     * Gets the LiveData containing any error messages.
-     *
-     * @return the LiveData containing the error message
-     */
-    public LiveData<String> getErrorLiveData() {
-        return errorLiveData;
     }
 
     /**
@@ -44,7 +33,7 @@ public class UsersListViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                errorLiveData.postValue("Failed to get users list");
+                postError("Failed to load users");
             }
         });
     }

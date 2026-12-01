@@ -17,13 +17,6 @@ public class AllCartsViewModel extends BaseViewModel {
      * LiveData containing all carts from the database.
      */
     public LiveData<List<Cart>> carts = _carts;
-    private final MutableLiveData<String> _error = new MutableLiveData<>();
-
-    /**
-     * LiveData containing any error messages.
-     */
-    public LiveData<String> error = _error;
-
     /**
      * Loads all carts from the database.
      */
@@ -36,7 +29,7 @@ public class AllCartsViewModel extends BaseViewModel {
 
             @Override
             public void onFailed(Exception e) {
-                _error.postValue("Failed to load carts");
+                postError("Failed to load carts");
             }
         });
     }
