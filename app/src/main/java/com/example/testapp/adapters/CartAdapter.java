@@ -53,8 +53,8 @@ public class CartAdapter extends BaseAdapter<Cart, CartAdapter.ViewHolder> {
         Cart cart = getItem(position);
 
         holder.cartName.setText(cart.getTitle());
-        holder.cartDescription.setText("Total items: " + cart.getFoods().size());
-        holder.cartCount.setText(String.valueOf(cart.getFoods().size()));
+        holder.cartDescription.setText("Total items: " + cart.getItemCount());
+        holder.cartCount.setText(String.valueOf(cart.getItemCount()));
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override

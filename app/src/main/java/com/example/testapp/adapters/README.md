@@ -44,7 +44,7 @@ public class FooAdapter extends BaseAdapter<Foo, FooAdapter.ViewHolder> {
 
 ## `FoodsAdapter`
 
-`setFoods(List<Food>)` takes foods as a flat list (each food repeated by its quantity, the way a `Cart` stores them) and shows one row per food ID with the quantity and line total. Use it instead of `setItems`.
+`setFoods(List<Food>)` takes foods as a flat list (each food repeated by its quantity, as `CartDetailViewModel` builds it from a cart's amounts) and shows one row per food ID with the quantity and line total. Use it instead of `setItems`.
 
 ## Notes
 

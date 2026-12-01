@@ -16,7 +16,9 @@ import com.example.testapp.R;
 import com.example.testapp.adapters.FoodsAdapter;
 import com.example.testapp.core.BaseFragment;
 import com.example.testapp.models.Cart;
+import com.example.testapp.models.Food;
 import androidx.lifecycle.Observer;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -84,6 +86,7 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
             return;
         }
         viewModel.cart.observe(getViewLifecycleOwner(), this::setCartView);
+        viewModel.foods.observe(getViewLifecycleOwner(), this::setFoodsView);
         viewModel.isLoading.observe(getViewLifecycleOwner(), new Observer<Boolean>() {
             @Override
             public void onChanged(Boolean isLoading) {
@@ -123,12 +126,25 @@ public class CartDetailFragment extends BaseFragment<CartDetailViewModel> {
      */
     private void setCartView(Cart cart) {
         if (cart == null) return;
-        Log.d(TAG, "Cart loaded: " + cart.getFoods().size() + " items");
         tvCartTitle.setText(cart.getTitle());
-        tvCartTotalAmount.setText(String.valueOf(cart.getFoods().size()));
-        tvCartTotalPrice.setText(String.format(Locale.getDefault(), "$%.2f", cart.getTotalPrice()));
+    }
+
+    /**
+     * Shows the cart's foods, their count and total price.
+     *
+     * @param foods the cart's foods, each repeated by its quantity
+     */
+    private void setFoodsView(List<Food> foods) {
+        if (foods == null) return;
+        Log.d(TAG, "Cart loaded: " + foods.size() + " items");
+        double totalPrice = 0;
+        for (Food food : foods) {
+            totalPrice += food.getPrice();
+        }
+        tvCartTotalAmount.setText(String.valueOf(foods.size()));
+        tvCartTotalPrice.setText(String.format(Locale.getDefault(), "$%.2f", totalPrice));
         FoodsAdapter foodsAdapter = new FoodsAdapter();
-        foodsAdapter.setFoods(cart.getFoods());
+        foodsAdapter.setFoods(foods);
         rvCartItems.setAdapter(foodsAdapter);
     }
 }

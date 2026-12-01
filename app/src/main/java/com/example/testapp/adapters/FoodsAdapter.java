@@ -21,7 +21,7 @@ import java.util.Objects;
 
 /// Adapter for the foods recycler view.
 /// Foods with the same ID are grouped into one row that shows the image, name, quantity, unit price and line total.
-/// Takes foods as a flat list (each food repeated by its quantity, the way a `Cart` stores them).
+/// Takes foods as a flat list (each food repeated by its quantity).
 /// @see BaseAdapter
 /// @see Food
 /// @see R.layout#row_food

@@ -2,13 +2,17 @@ package com.example.testapp.models;
 
 import androidx.annotation.NonNull;
 
+import com.google.firebase.firestore.Exclude;
+
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Collection;
+import java.util.Map;
 import java.util.Objects;
 
 /// A shopping cart owned by one user.
-/// Holds a flat list of foods: a food bought twice appears twice in the list.
+/// Holds only food IDs and how many of each, e.g. {@code {"pizzaId": 2, "colaId": 1}}.
+/// A screen that needs the foods loads them with {@code getFoodService().getByIds(cart.getFoodAmounts().keySet(), ...)}.
 /// Two carts are equal if they have the same ID.
 /// @see com.example.testapp.services.ICartService
 public class Cart implements Serializable, Identifiable {
@@ -19,26 +23,29 @@ public class Cart implements Serializable, Identifiable {
     /// name of the cart, chosen by the user
     private String title;
 
-    /// foods in the cart, each repeated by its quantity; never null
-    private final List<Food> foods;
+    /// food ID → amount in the cart (always at least 1); never null
+    private final Map<String, Integer> foodAmounts;
 
     /// the user ID of the cart owner
     private String uid;
 
     /// Empty constructor, required by Firebase to convert documents to objects.
     public Cart() {
-        foods = new ArrayList<>();
+        foodAmounts = new HashMap<>();
     }
 
     /// @param id    unique ID of the cart
     /// @param title name of the cart
     /// @param foods foods in the cart; null means empty
     /// @param uid   user ID of the cart owner
-    public Cart(String id, String title, List<Food> foods, String uid) {
+    public Cart(String id, String title, Collection<Food> foods, String uid) {
         this.id = id;
         this.title = title;
-        this.foods = foods != null ? foods : new ArrayList<>();
+        this.foodAmounts = new HashMap<>();
         this.uid = uid;
+        if (foods != null) {
+            addFoods(foods);
+        }
     }
 
     /// @return unique ID of the cart
@@ -64,69 +71,58 @@ public class Cart implements Serializable, Identifiable {
     /// Add one unit of a food.
     /// @param food the food to add
     public void addFood(Food food) {
-        foods.add(food);
+        foodAmounts.merge(food.getId(), 1, Integer::sum);
     }
 
     /// Add several foods.
     /// @param foods the foods to add
-    public void addFoods(List<Food> foods) {
-        this.foods.addAll(foods);
+    public void addFoods(Collection<Food> foods) {
+        for (Food food : foods) {
+            addFood(food);
+        }
     }
 
-    /// Remove one unit of a food (the first with the same ID).
+    /// Remove one unit of a food; the food leaves the cart when its amount reaches 0.
     /// @param food the food to remove
     /// @return true if the food was in the cart
     public boolean removeFood(Food food) {
-        return foods.remove(food);
-    }
-
-    /// Remove the food at a position.
-    /// @param index position in the list
-    /// @return the removed food, or null if the index is out of range
-    public Food removeFood(int index) {
-        if (index < 0 || index >= foods.size()) {
-            return null;
+        Integer amount = foodAmounts.get(food.getId());
+        if (amount == null) {
+            return false;
         }
-        return foods.remove(index);
-    }
-
-    /// @param index position in the list
-    /// @return the food at that position, or null if the index is out of range
-    public Food getFood(int index) {
-        if (index < 0 || index >= foods.size()) {
-            return null;
+        if (amount <= 1) {
+            foodAmounts.remove(food.getId());
+        } else {
+            foodAmounts.put(food.getId(), amount - 1);
         }
-        return foods.get(index);
+        return true;
     }
 
-    /// @return the foods in the cart (the live list, not a copy)
-    public List<Food> getFoods() {
-        return foods;
+    /// @return food ID → amount (the live map, not a copy)
+    public Map<String, Integer> getFoodAmounts() {
+        return foodAmounts;
     }
 
-    /// Replace all foods.
-    /// @param foods the new foods; null empties the cart
-    public void setFoods(List<Food> foods) {
-        this.foods.clear();
-        if (foods != null) {
-            this.foods.addAll(foods);
+    /// Replace all amounts. Used by Firebase when loading the cart.
+    /// @param foodAmounts food ID → amount; null empties the cart
+    public void setFoodAmounts(Map<String, Integer> foodAmounts) {
+        this.foodAmounts.clear();
+        if (foodAmounts != null) {
+            this.foodAmounts.putAll(foodAmounts);
         }
     }
 
-    /// Sum of the prices of all foods.
-    /// Firebase also saves it as a `totalPrice` field, because it looks like a getter.
-    /// @return the total price
-    public double getTotalPrice() {
-        double totalPrice = 0;
-        for (Food food : foods) {
-            totalPrice += food.getPrice();
+    /// Total number of units, e.g. 3 for two pizzas and one cola.
+    /// `@Exclude` keeps it out of the database: Firestore saves every public `getX()` as a field,
+    /// and this value is computed from {@link #foodAmounts}, so a saved copy could only go stale.
+    /// @return the sum of all amounts
+    @Exclude
+    public int getItemCount() {
+        int count = 0;
+        for (int amount : foodAmounts.values()) {
+            count += amount;
         }
-        return totalPrice;
-    }
-
-    /// Remove all foods.
-    public void clear() {
-        foods.clear();
+        return count;
     }
 
     /// @return user ID of the cart owner
@@ -146,7 +142,7 @@ public class Cart implements Serializable, Identifiable {
         return "Cart{" +
                 "id='" + id + '\'' +
                 ", title='" + title + '\'' +
-                ", foods=" + foods +
+                ", foodAmounts=" + foodAmounts +
                 ", uid='" + uid + '\'' +
                 '}';
     }
