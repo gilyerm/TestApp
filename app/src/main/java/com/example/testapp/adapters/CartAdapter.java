@@ -54,6 +54,7 @@ public class CartAdapter extends BaseAdapter<Cart, CartAdapter.ViewHolder> {
 
         holder.cartName.setText(cart.getTitle());
         holder.cartDescription.setText("Total items: " + cart.getFoods().size());
+        holder.cartCount.setText(String.valueOf(cart.getFoods().size()));
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -70,11 +71,13 @@ public class CartAdapter extends BaseAdapter<Cart, CartAdapter.ViewHolder> {
     public static class ViewHolder extends RecyclerView.ViewHolder {
         final TextView cartName;
         final TextView cartDescription;
+        final TextView cartCount;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             cartName = itemView.findViewById(R.id.tv_item_cart_name);
             cartDescription = itemView.findViewById(R.id.tv_item_cart_description);
+            cartCount = itemView.findViewById(R.id.tv_item_cart_count);
         }
     }
 }
