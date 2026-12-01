@@ -38,7 +38,7 @@ import java.util.function.Consumer;
 /// @see CartFirebaseServiceImpl
 public abstract class BaseFirebaseService<T extends Identifiable> implements ICrudService<T> {
 
-    private static final String TAG = "BaseFirebaseService";
+    protected final String TAG = getClass().getSimpleName();
     private final DatabaseReference tableReference;
     private final String tableName;
     private final Class<T> clazz;

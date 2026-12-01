@@ -22,8 +22,6 @@ import androidx.annotation.NonNull;
 /// @see BaseFirestoreService
 public class CartFirestoreServiceImpl extends BaseFirestoreService<Cart> implements ICartService {
 
-    private static final String TAG = "CartFirestoreService";
-
     public CartFirestoreServiceImpl() {
         super("carts", Cart.class);
     }

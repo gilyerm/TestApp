@@ -38,7 +38,7 @@ import androidx.annotation.NonNull;
 /// @see CartFirestoreServiceImpl
 public abstract class BaseFirestoreService<T extends Identifiable> implements ICrudService<T> {
 
-    private static final String TAG = "BaseFirestoreService";
+    protected final String TAG = getClass().getSimpleName();
     /// Firestore allows at most 30 values in one {@code whereIn} query.
     private static final int MAX_IDS_PER_QUERY = 30;
     private final FirebaseFirestore db;

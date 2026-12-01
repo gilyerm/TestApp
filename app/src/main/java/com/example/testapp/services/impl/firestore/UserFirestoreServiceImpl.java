@@ -19,8 +19,6 @@ import androidx.annotation.NonNull;
 /// @see BaseFirestoreService
 public class UserFirestoreServiceImpl extends BaseFirestoreService<User> implements IUserService {
 
-    private static final String TAG = "UserFirestoreService";
-
     public UserFirestoreServiceImpl() {
         super("users", User.class);
     }
