@@ -6,7 +6,7 @@ These are not used by default. To use this backend instead of Firestore, create 
 
 | Class | Implements | Path | Description |
 |:------|:-----------|:-----|:------------|
-| `FirebaseService<T>` | `ICrudService<T>` | *(set by subclass)* | Generic base class with all CRUD operations; `update` uses `runTransaction` |
+| `BaseFirebaseService<T>` | `ICrudService<T>` | *(set by subclass)* | Generic base class with all CRUD operations; `update` uses `runTransaction` |
 | `UserFirebaseServiceImpl` | `IUserService` | `users` | Adds login lookup and email-exists check using database queries |
 | `FoodFirebaseServiceImpl` | `IFoodService` | `foods` | CRUD only |
 | `CartFirebaseServiceImpl` | `ICartService` | `carts` | Adds `getUserCartList(uid)` — filters carts by owner |
@@ -14,7 +14,7 @@ These are not used by default. To use this backend instead of Firestore, create 
 ## Adding a service for a new entity
 
 ```java
-public class OrderFirebaseServiceImpl extends FirebaseService<Order> implements IOrderService {
+public class OrderFirebaseServiceImpl extends BaseFirebaseService<Order> implements IOrderService {
     public OrderFirebaseServiceImpl() {
         super("orders", Order.class);
     }

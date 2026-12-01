@@ -13,11 +13,11 @@ import com.google.firebase.firestore.QuerySnapshot;
 import androidx.annotation.NonNull;
 
 /// Cloud Firestore implementation of {@link IUserService}.
-/// Inherits generic CRUD operations from {@link FirestoreService} for the "users" collection.
+/// Inherits generic CRUD operations from {@link BaseFirestoreService} for the "users" collection.
 /// Provides optimized server-side queries for user authentication and email verification.
 /// @see IUserService
-/// @see FirestoreService
-public class UserFirestoreServiceImpl extends FirestoreService<User> implements IUserService {
+/// @see BaseFirestoreService
+public class UserFirestoreServiceImpl extends BaseFirestoreService<User> implements IUserService {
 
     private static final String TAG = "UserFirestoreService";
 

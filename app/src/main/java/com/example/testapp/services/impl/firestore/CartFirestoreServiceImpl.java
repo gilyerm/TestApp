@@ -16,11 +16,11 @@ import com.google.firebase.firestore.QuerySnapshot;
 import androidx.annotation.NonNull;
 
 /// Cloud Firestore implementation of {@link ICartService}.
-/// Inherits all CRUD operations from {@link FirestoreService} for the "carts" collection.
+/// Inherits all CRUD operations from {@link BaseFirestoreService} for the "carts" collection.
 /// Uses server-side querying to retrieve only carts belonging to a specific user.
 /// @see ICartService
-/// @see FirestoreService
-public class CartFirestoreServiceImpl extends FirestoreService<Cart> implements ICartService {
+/// @see BaseFirestoreService
+public class CartFirestoreServiceImpl extends BaseFirestoreService<Cart> implements ICartService {
 
     private static final String TAG = "CartFirestoreService";
 

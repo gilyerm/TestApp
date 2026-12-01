@@ -12,11 +12,11 @@ import com.google.android.gms.tasks.Task;
 import androidx.annotation.NonNull;
 
 /// Firebase Realtime Database implementation of {@link IUserService}.
-/// Inherits all CRUD operations from {@link FirebaseService} for the "users" table.
+/// Inherits all CRUD operations from {@link BaseFirebaseService} for the "users" table.
 /// Adds user-specific operations: login lookup and email existence check using server-side queries.
 /// @see IUserService
-/// @see FirebaseService
-public class UserFirebaseServiceImpl extends FirebaseService<User> implements IUserService {
+/// @see BaseFirebaseService
+public class UserFirebaseServiceImpl extends BaseFirebaseService<User> implements IUserService {
 
     public UserFirebaseServiceImpl() { super("users", User.class); }
 

@@ -13,11 +13,11 @@ import com.google.android.gms.tasks.Task;
 import androidx.annotation.NonNull;
 
 /// Firebase Realtime Database implementation of {@link ICartService}.
-/// Inherits all CRUD operations from {@link FirebaseService} for the "carts" table.
+/// Inherits all CRUD operations from {@link BaseFirebaseService} for the "carts" table.
 /// Adds cart-specific operation: server-side filtering of carts by user ID.
 /// @see ICartService
-/// @see FirebaseService
-public class CartFirebaseServiceImpl extends FirebaseService<Cart> implements ICartService {
+/// @see BaseFirebaseService
+public class CartFirebaseServiceImpl extends BaseFirebaseService<Cart> implements ICartService {
 
     public CartFirebaseServiceImpl() { super("carts", Cart.class); }
 

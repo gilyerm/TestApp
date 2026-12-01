@@ -36,9 +36,9 @@ import androidx.annotation.NonNull;
 /// @see UserFirestoreServiceImpl
 /// @see FoodFirestoreServiceImpl
 /// @see CartFirestoreServiceImpl
-public class FirestoreService<T extends Identifiable> implements ICrudService<T> {
+public abstract class BaseFirestoreService<T extends Identifiable> implements ICrudService<T> {
 
-    private static final String TAG = "FirestoreService";
+    private static final String TAG = "BaseFirestoreService";
     /// Firestore allows at most 30 values in one {@code whereIn} query.
     private static final int MAX_IDS_PER_QUERY = 30;
     private final FirebaseFirestore db;
@@ -46,10 +46,10 @@ public class FirestoreService<T extends Identifiable> implements ICrudService<T>
     private final String collectionName;
     private final Class<T> clazz;
 
-    /// Creates a new FirestoreService for the given collection.
+    /// Creates a new BaseFirestoreService for the given collection.
     /// @param collectionName the Firestore collection name
     /// @param clazz the entity class, used for Firestore deserialization
-    protected FirestoreService(@NotNull String collectionName, @NotNull Class<T> clazz) {
+    protected BaseFirestoreService(@NotNull String collectionName, @NotNull Class<T> clazz) {
         this.collectionName = collectionName;
         this.clazz = clazz;
         this.db = FirebaseFirestore.getInstance();

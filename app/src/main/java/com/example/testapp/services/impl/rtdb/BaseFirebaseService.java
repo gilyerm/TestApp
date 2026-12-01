@@ -36,17 +36,17 @@ import java.util.function.Consumer;
 /// @see UserFirebaseServiceImpl
 /// @see FoodFirebaseServiceImpl
 /// @see CartFirebaseServiceImpl
-public class FirebaseService<T extends Identifiable> implements ICrudService<T> {
+public abstract class BaseFirebaseService<T extends Identifiable> implements ICrudService<T> {
 
-    private static final String TAG = "FirebaseService";
+    private static final String TAG = "BaseFirebaseService";
     private final DatabaseReference tableReference;
     private final String tableName;
     private final Class<T> clazz;
 
-    /// Creates a new FirebaseService for the given table.
+    /// Creates a new BaseFirebaseService for the given table.
     /// @param tableName the Firebase path/table name
     /// @param clazz the entity class, used for Firebase deserialization
-    protected FirebaseService(@NotNull String tableName, @NotNull Class<T> clazz) {
+    protected BaseFirebaseService(@NotNull String tableName, @NotNull Class<T> clazz) {
         this.tableName = tableName;
         this.clazz = clazz;
         this.tableReference = FirebaseDatabase.getInstance().getReference(tableName);
