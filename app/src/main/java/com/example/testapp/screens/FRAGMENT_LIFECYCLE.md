@@ -98,8 +98,6 @@ public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceStat
 - **`getViewModel(...)`:** safe to call every time. It returns the **same** ViewModel after a back-press or rotation, so loaded data survives.
 - **Observers use `getViewLifecycleOwner()`, never `this`.** With `this`, the observer lives as long as the fragment; after one back-press there would be two observers updating a dead view and a live one. `getViewLifecycleOwner()` removes the observer when the view is destroyed.
 
-Some screens here (for example [`addcart/`](addcart/), [`userprofile/`](userprofile/)) find views and add listeners inside `onCreateView` before returning the view. That also works, because it runs on every rebuild too; `onViewCreated` is just the clearer place.
-
 ### `onResume`: every time the screen is shown
 
 ```java
