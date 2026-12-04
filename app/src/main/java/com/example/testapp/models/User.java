@@ -164,8 +164,11 @@ public class User implements Serializable, Identifiable {
     }
 
     /// First and last name joined with a space.
-    /// Firebase also saves it as a `fullName` field, because it looks like a getter.
+    /// `@Exclude` keeps it out of the database (Firestore and Realtime Database each have their own annotation):
+    /// Firebase saves every public `getX()` as a field, and a saved copy could only go stale.
     /// @return the full name
+    @com.google.firebase.firestore.Exclude
+    @com.google.firebase.database.Exclude
     public String getFullName() {
         return firstName + " " + lastName;
     }

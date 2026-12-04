@@ -2,8 +2,6 @@ package com.example.testapp.models;
 
 import androidx.annotation.NonNull;
 
-import com.google.firebase.firestore.Exclude;
-
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Collection;
@@ -113,10 +111,12 @@ public class Cart implements Serializable, Identifiable {
     }
 
     /// Total number of units, e.g. 3 for two pizzas and one cola.
-    /// `@Exclude` keeps it out of the database: Firestore saves every public `getX()` as a field,
-    /// and this value is computed from {@link #foodAmounts}, so a saved copy could only go stale.
+    /// `@Exclude` keeps it out of the database (Firestore and Realtime Database each have their own annotation):
+    /// Firebase saves every public `getX()` as a field, and this value is computed from {@link #foodAmounts},
+    /// so a saved copy could only go stale.
     /// @return the sum of all amounts
-    @Exclude
+    @com.google.firebase.firestore.Exclude
+    @com.google.firebase.database.Exclude
     public int getItemCount() {
         int count = 0;
         for (int amount : foodAmounts.values()) {

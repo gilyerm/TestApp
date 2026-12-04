@@ -18,12 +18,11 @@
 - override `equals` / `hashCode` / `toString`. **`equals` compares only the ID**, so an edited copy of an object is still "equal" to the original;
 - keep the image out of `toString` (base64 is too long to log).
 
-**Every public `getX()` is saved as a field.** Firebase serializes getters, so `User.getFullName()` is also stored as `fullName` (`Cart.getItemCount()` is `@Exclude`d). Annotate a computed getter with `@Exclude` if it should not be stored:
+**Every public `getX()` is saved as a field.** Firebase serializes getters, so a computed getter must be annotated with `@Exclude` if it should not be stored (`User.getFullName()` and `Cart.getItemCount()` are). Firestore and Realtime Database each have their own annotation, so use both:
 
 ```java
-import com.google.firebase.firestore.Exclude; // Firestore's annotation; Realtime Database has its own (com.google.firebase.database.Exclude)
-
-@Exclude
+@com.google.firebase.firestore.Exclude
+@com.google.firebase.database.Exclude
 public int getItemCount() { ... } // computed from foodAmounts, so not saved
 ```
 
