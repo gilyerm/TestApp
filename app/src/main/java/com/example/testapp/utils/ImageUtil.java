@@ -6,8 +6,8 @@ import android.graphics.drawable.BitmapDrawable;
 import android.util.Base64;
 import android.widget.ImageView;
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.io.ByteArrayOutputStream;
 
@@ -26,7 +26,7 @@ public class ImageUtil {
     /// Convert an ImageView image to a WebP base64 string, scaled down to at most {@link #MAX_IMAGE_SIZE} pixels per side
     /// @param postImage The image to convert
     /// @return The base64 string representation of the image in WebP format, or null if the view has no bitmap
-    public static @Nullable String convertTo64Base(@NotNull final ImageView postImage) {
+    public static @Nullable String convertTo64Base(@NonNull final ImageView postImage) {
         if (!(postImage.getDrawable() instanceof BitmapDrawable bitmapDrawable)) {
             return null;
         }
@@ -59,7 +59,7 @@ public class ImageUtil {
     /// Scale a bitmap so its longest side is at most {@link #MAX_IMAGE_SIZE}, keeping the aspect ratio
     /// @param bitmap The bitmap to scale
     /// @return The same bitmap if it is already small enough, otherwise a scaled copy
-    private static @NotNull Bitmap scaleDown(@NotNull Bitmap bitmap) {
+    private static @NonNull Bitmap scaleDown(@NonNull Bitmap bitmap) {
         int longest = Math.max(bitmap.getWidth(), bitmap.getHeight());
         if (longest <= MAX_IMAGE_SIZE) {
             return bitmap;

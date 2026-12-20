@@ -1,8 +1,8 @@
 package com.example.testapp.services;
 
-import com.example.testapp.models.Cart;
+import androidx.annotation.NonNull;
 
-import org.jetbrains.annotations.NotNull;
+import com.example.testapp.models.Cart;
 
 import java.util.List;
 
@@ -14,5 +14,5 @@ public interface ICartService extends ICrudService<Cart> {
     /// Retrieves all carts belonging to a specific user.
     /// @param uid the user ID to filter carts by
     /// @param callback called with the filtered list of carts on success
-    void getUserCartList(@NotNull String uid, @NotNull ICrudService.DatabaseCallback<List<Cart>> callback);
+    void getUserCartList(@NonNull String uid, @NonNull ICrudService.DatabaseCallback<List<Cart>> callback);
 }

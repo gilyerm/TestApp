@@ -2,18 +2,17 @@ package com.example.testapp.services.impl.firestore;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.example.testapp.models.Cart;
 import com.example.testapp.services.ICartService;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.DocumentSnapshot;
-
-import org.jetbrains.annotations.NotNull;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.firebase.firestore.QuerySnapshot;
-import androidx.annotation.NonNull;
 
 /// Cloud Firestore implementation of {@link ICartService}.
 /// Inherits all CRUD operations from {@link BaseFirestoreService} for the "carts" collection.
@@ -29,7 +28,7 @@ public class CartFirestoreServiceImpl extends BaseFirestoreService<Cart> impleme
     /// {@inheritDoc}
     /// Retrieves carts filtered server-side by the user's ID (uid).
     @Override
-    public void getUserCartList(@NotNull String uid, @NotNull DatabaseCallback<List<Cart>> callback) {
+    public void getUserCartList(@NonNull String uid, @NonNull DatabaseCallback<List<Cart>> callback) {
         getCollectionReference()
                 .whereEqualTo("uid", uid)
                 .get()

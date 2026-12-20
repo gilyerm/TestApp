@@ -7,6 +7,11 @@ import androidx.annotation.Nullable;
 
 import com.example.testapp.models.Identifiable;
 import com.example.testapp.services.ICrudService;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -14,19 +19,12 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.MutableData;
 import com.google.firebase.database.Transaction;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.function.UnaryOperator;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
 import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
 
 /// Generic Firebase Realtime Database implementation of {@link ICrudService}.
 /// Provides all CRUD operations for a given table and entity type.
@@ -46,7 +44,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
     /// Creates a new BaseFirebaseService for the given table.
     /// @param tableName the Firebase path/table name
     /// @param clazz the entity class, used for Firebase deserialization
-    protected BaseFirebaseService(@NotNull String tableName, @NotNull Class<T> clazz) {
+    protected BaseFirebaseService(@NonNull String tableName, @NonNull Class<T> clazz) {
         this.tableName = tableName;
         this.clazz = clazz;
         this.tableReference = FirebaseDatabase.getInstance().getReference(tableName);
@@ -62,7 +60,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
 
     /// {@inheritDoc}
     @Override
-    public final void create(@NotNull T item, @Nullable ICrudService.DatabaseCallback<Void> callback) {
+    public final void create(@NonNull T item, @Nullable ICrudService.DatabaseCallback<Void> callback) {
         tableReference.child(item.getId()).setValue(item, new DatabaseReference.CompletionListener() {
             @Override
             public void onComplete(@Nullable DatabaseError error, @NonNull DatabaseReference ref) {
@@ -76,7 +74,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
 
     /// {@inheritDoc}
     @Override
-    public final void getById(@NotNull String id, @NotNull ICrudService.DatabaseCallback<T> callback) {
+    public final void getById(@NonNull String id, @NonNull ICrudService.DatabaseCallback<T> callback) {
         tableReference.child(id).get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DataSnapshot> task) {
@@ -94,7 +92,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
     /// {@inheritDoc}
     /// Realtime Database cannot query by a list of keys, so each ID is read separately, in parallel.
     @Override
-    public final void getByIds(@NotNull Collection<String> ids, @NotNull ICrudService.DatabaseCallback<List<T>> callback) {
+    public final void getByIds(@NonNull Collection<String> ids, @NonNull ICrudService.DatabaseCallback<List<T>> callback) {
         List<Task<DataSnapshot>> reads = new ArrayList<>();
         for (String id : new LinkedHashSet<>(ids)) {
             reads.add(tableReference.child(id).get());
@@ -124,7 +122,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
 
     /// {@inheritDoc}
     @Override
-    public final void getAll(@NotNull ICrudService.DatabaseCallback<List<T>> callback) {
+    public final void getAll(@NonNull ICrudService.DatabaseCallback<List<T>> callback) {
         tableReference.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DataSnapshot> task) {
@@ -153,7 +151,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
 
     /// {@inheritDoc}
     @Override
-    public final void delete(@NotNull String id, @Nullable DatabaseCallback<Void> callback) {
+    public final void delete(@NonNull String id, @Nullable DatabaseCallback<Void> callback) {
         tableReference.child(id).removeValue(new DatabaseReference.CompletionListener() {
             @Override
             public void onComplete(@Nullable DatabaseError error, @NonNull DatabaseReference ref) {
@@ -167,7 +165,7 @@ public abstract class BaseFirebaseService<T extends Identifiable> implements ICr
 
     /// {@inheritDoc}
     @Override
-    public void update(@NotNull String id, @NotNull UnaryOperator<T> function, @Nullable DatabaseCallback<Void> callback) {
+    public void update(@NonNull String id, @NonNull UnaryOperator<T> function, @Nullable DatabaseCallback<Void> callback) {
         tableReference.child(id).runTransaction(new Transaction.Handler() {
             @NonNull
             @Override

@@ -2,16 +2,15 @@ package com.example.testapp.services.impl.rtdb;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.example.testapp.models.User;
 import com.example.testapp.services.IUserService;
-import com.google.firebase.database.DataSnapshot;
-
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Objects;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-import androidx.annotation.NonNull;
+import com.google.firebase.database.DataSnapshot;
+
+import java.util.Objects;
 
 /// Firebase Realtime Database implementation of {@link IUserService}.
 /// Inherits all CRUD operations from {@link BaseFirebaseService} for the "users" table.
@@ -25,7 +24,7 @@ public class UserFirebaseServiceImpl extends BaseFirebaseService<User> implement
     /// {@inheritDoc}
     /// Queries the user table by email on the server and checks the password.
     @Override
-    public void getUserByEmailAndPassword(@NotNull String email, @NotNull String password, @NotNull DatabaseCallback<User> callback) {
+    public void getUserByEmailAndPassword(@NonNull String email, @NonNull String password, @NonNull DatabaseCallback<User> callback) {
         getTableReference()
                 .orderByChild("email")
                 .equalTo(email)
@@ -57,7 +56,7 @@ public class UserFirebaseServiceImpl extends BaseFirebaseService<User> implement
     /// {@inheritDoc}
     /// Queries the user table on the server to check if any user has the given email.
     @Override
-    public void checkIfEmailExists(@NotNull String email, @NotNull DatabaseCallback<Boolean> callback) {
+    public void checkIfEmailExists(@NonNull String email, @NonNull DatabaseCallback<Boolean> callback) {
         getTableReference()
                 .orderByChild("email")
                 .equalTo(email)

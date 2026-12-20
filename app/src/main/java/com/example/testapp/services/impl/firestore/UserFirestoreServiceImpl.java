@@ -2,15 +2,13 @@ package com.example.testapp.services.impl.firestore;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.example.testapp.models.User;
 import com.example.testapp.services.IUserService;
-
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.QuerySnapshot;
-import androidx.annotation.NonNull;
 
 /// Cloud Firestore implementation of {@link IUserService}.
 /// Inherits generic CRUD operations from {@link BaseFirestoreService} for the "users" collection.
@@ -26,7 +24,7 @@ public class UserFirestoreServiceImpl extends BaseFirestoreService<User> impleme
     /// {@inheritDoc}
     /// Executes a server-side indexed query matching email and password.
     @Override
-    public void getUserByEmailAndPassword(@NotNull String email, @NotNull String password, @NotNull DatabaseCallback<@Nullable User> callback) {
+    public void getUserByEmailAndPassword(@NonNull String email, @NonNull String password, @NonNull DatabaseCallback<User> callback) {
         getCollectionReference()
                 .whereEqualTo("email", email)
                 .whereEqualTo("password", password)
@@ -55,7 +53,7 @@ public class UserFirestoreServiceImpl extends BaseFirestoreService<User> impleme
     /// {@inheritDoc}
     /// Executes a server-side query to check if any document has the specified email.
     @Override
-    public void checkIfEmailExists(@NotNull String email, @NotNull DatabaseCallback<Boolean> callback) {
+    public void checkIfEmailExists(@NonNull String email, @NonNull DatabaseCallback<Boolean> callback) {
         getCollectionReference()
                 .whereEqualTo("email", email)
                 .limit(1)

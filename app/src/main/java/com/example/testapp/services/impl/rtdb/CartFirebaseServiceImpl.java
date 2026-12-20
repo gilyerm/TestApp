@@ -2,17 +2,16 @@ package com.example.testapp.services.impl.rtdb;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.example.testapp.models.Cart;
 import com.example.testapp.services.ICartService;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
-
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import androidx.annotation.NonNull;
 
 /// Firebase Realtime Database implementation of {@link ICartService}.
 /// Inherits all CRUD operations from {@link BaseFirebaseService} for the "carts" table.
@@ -26,7 +25,7 @@ public class CartFirebaseServiceImpl extends BaseFirebaseService<Cart> implement
     /// {@inheritDoc}
     /// Queries the carts table on the server filtered by user ID.
     @Override
-    public void getUserCartList(@NotNull String uid, @NotNull DatabaseCallback<List<Cart>> callback) {
+    public void getUserCartList(@NonNull String uid, @NonNull DatabaseCallback<List<Cart>> callback) {
         getTableReference()
                 .orderByChild("uid")
                 .equalTo(uid)
